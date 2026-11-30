@@ -1,4 +1,4 @@
-import { prepareTypography } from '../../src/badges.js';
+import { prepareTypography, badgeGeometry } from '../../src/badges.js';
 import { makeExportSvg } from '../../src/export.js';
 
 // Standalone local demo, deliberately absent from the production build entries.
@@ -138,20 +138,29 @@ function decal(texture, width, height, z, back = false) {
   mesh.position.z = z; if (back) mesh.rotation.y = Math.PI;
   badge.add(mesh); return mesh;
 }
-// Keep the original identity/Expert modules. Fit the certification subject's
-// lower module to its lettering, with the same x inset as the top row.
+// Keep the original identity/Expert modules. Fit Marketing to the same x inset
+// on all four sides, measuring vertical padding against the capital M.
 // This adjustment is local to the medal; the shared badge masters stay intact.
 const backSource = await makeExportSvg('expert-symbol', { year: '2026', partnerName: 'Marketing' });
 const backDocument = new DOMParser().parseFromString(backSource, 'image/svg+xml');
 const backRoot = backDocument.documentElement;
 const subject = backRoot.querySelector('[data-module="partner"]');
 const subjectFrame = subject.querySelector('rect');
-const subjectArt = subject.querySelector('g');
 const [, , sourceWidth] = backRoot.getAttribute('viewBox').split(' ').map(Number);
 const unit = 21, stroke = unit / 8, subjectY = 5 * unit - stroke;
-const subjectHeight = 3.4 * unit;
+const marketing = badgeGeometry('expert-symbol', 'Select', { roleLines: ['Marketing'] }).role;
+const capital = badgeGeometry('expert-symbol', 'Select', { roleLines: ['M'] }).role.bounds;
+const typeScale = (sourceWidth - 2 * unit) / (marketing.bounds.x2 - marketing.bounds.x1);
+const subjectHeight = (capital.y2 - capital.y1) * typeScale + 2 * unit;
 subjectFrame.setAttribute('height', String(subjectHeight - stroke));
-subjectArt.setAttribute('transform', `translate(0 ${-(5 * unit - subjectHeight) / 2}) ${subjectArt.getAttribute('transform')}`);
+const subjectArt = backDocument.createElementNS('http://www.w3.org/2000/svg', 'g');
+subjectArt.setAttribute('fill', 'white');
+subjectArt.setAttribute('transform', `translate(${unit - marketing.bounds.x1 * typeScale} ${subjectY + unit - capital.y1 * typeScale}) scale(${typeScale})`);
+for (const d of marketing.paths) {
+  const path = backDocument.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', d); subjectArt.append(path);
+}
+subject.querySelector('g').replaceWith(subjectArt);
 const backHeight = subjectY + subjectHeight;
 backRoot.setAttribute('viewBox', `0 0 ${sourceWidth} ${backHeight}`);
 backRoot.setAttribute('width', String(sourceWidth));
@@ -165,6 +174,49 @@ const backTexture = textureFromCanvas((ctx, w, h) => {
   ctx.drawImage(backImage, (w - width) / 2, (h - height) / 2, width, height);
 });
 decal(backTexture, 3.4, 3.4, -0.19, true);
+
+// Bend the whole assembly together, including its raised heart and rear ink.
+// Subdivide broad face triangles first: moving only an extruded shape's outline
+// would leave a flat cap, and a two-triangle decal would cut through the curve.
+function curveBadgeMesh(mesh) {
+  mesh.updateMatrix();
+  const original = mesh.geometry;
+  const source = original.index ? original.toNonIndexed() : original.clone();
+  source.applyMatrix4(mesh.matrix);
+  const p = source.attributes.position, n = source.attributes.normal, uv = source.attributes.uv;
+  const positions = [], normals = [], uvs = [];
+  const read = i => [p.getX(i), p.getY(i), p.getZ(i), n.getX(i), n.getY(i), n.getZ(i), uv.getX(i), uv.getY(i)];
+  const edgeLength = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2;
+  const emit = v => {
+    const [x, y, z, nx, ny, nz, u, t] = v;
+    // A shallow continuous bow; X/Y and the square silhouette stay intact.
+    positions.push(x, y, z - 0.115 * x * x - 0.025 * y * y);
+    const normal = new THREE.Vector3(nx + 0.23 * x * nz, ny + 0.05 * y * nz, nz).normalize();
+    normals.push(normal.x, normal.y, normal.z); uvs.push(u, t);
+  };
+  for (let i = 0; i < p.count; i += 3) {
+    const pending = [[read(i), read(i + 1), read(i + 2)]];
+    while (pending.length) {
+      const vertices = pending.pop();
+      const lengths = [0, 1, 2].map(j => edgeLength(vertices[j], vertices[(j + 1) % 3]));
+      const longest = Math.max(...lengths);
+      if (longest <= 0.12 ** 2) { vertices.forEach(emit); continue; }
+      const index = lengths.indexOf(longest);
+      const a = vertices[index], b = vertices[(index + 1) % 3], c = vertices[(index + 2) % 3];
+      const midpoint = a.map((value, j) => (value + b[j]) / 2);
+      pending.push([a, midpoint, c], [midpoint, b, c]);
+    }
+  }
+  const curved = new THREE.BufferGeometry();
+  curved.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  curved.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+  curved.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  curved.computeBoundingSphere();
+  mesh.geometry = curved;
+  mesh.position.set(0, 0, 0); mesh.rotation.set(0, 0, 0); mesh.scale.set(1, 1, 1);
+  source.dispose(); original.dispose();
+}
+badge.children.forEach(curveBadgeMesh);
 
 let yaw = -0.28, pitch = 0.1, targetYaw = yaw, targetPitch = pitch;
 let dragging = false, lastX = 0, lastY = 0, resumeAt = 0;

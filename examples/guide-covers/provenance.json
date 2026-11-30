@@ -1,0 +1,54 @@
+{
+  "createdOn": "2026-11-30",
+  "tool": "Built-in Imagegen",
+  "brief": "Four cover illustrations for the supplied Lovable guides.",
+  "sourceScope": "The supplied preview URLs redirect to Lovable login. Concepts are based on the four URL titles only; article content and actual cover slot dimensions could not be verified.",
+  "direction": "Untitled, landscape editorial paper-cut illustration family using warm neutral, charcoal and blue/pink/orange accents. These are original illustration proposals, not official logo or certification badge artwork.",
+  "format": {
+    "source": "Original generated PNG, 1672 × 941",
+    "web": "WebP, 1600 × 900",
+    "thumbnail": "WebP, 800 × 450"
+  },
+  "guides": [
+    {
+      "slug": "do-i-need-a-developer",
+      "title": "Do i need a developer",
+      "sourceUrl": "https://pr-177038-tomgandhi-lgtm.beta.lovable.dev/guides/do-i-need-a-developer",
+      "alt": "Colorful building blocks enclosed by dark code braces.",
+      "prompt": "Use case: ads-marketing. Create one finished premium editorial illustration for a Lovable guide cover. Landscape 16:9, 1920 by 1080 desired. This is one of a cohesive four-cover family. Art direction: bold, extremely restrained, mostly flat graphic cut-paper editorial artwork. Warm near-white background exactly #f7f4ed. Matte ivory paper cutout shapes with subtle real paper edge texture and very slight contact shadows, charcoal #1b1b1b structure, a single smooth blue #4f88ff to pink #fd2980 to orange #ff8f1b color passage integrated into the main motif. Precise clean curves, modern confident composition, generous intentional negative space. It must read at thumbnail scale. Main subject approximately 65% of the frame width. Front-on or overhead, no perspective, no 3D render, no scene or room. Do not add title, label, letters, numbers, words, watermark, decorative dots, sparkles, confetti, stock icons, frames or company logos. Avoid glossy plastic, cartoon, generic SaaS dashboard panels and busy collage. The complete artwork itself is the deliverable, not a picture of a cover.\nSubject: the decision between building visually and needing code. Make two gigantic beautifully balanced charcoal curly code braces, one on each side, enclosing an orderly assembly of four large paper rounded modules in the brand color passage. The modules fit like a small expressive construction but remain flat. One module is slightly displaced upward as if still being built. The braces create a clear visual silhouette while the colored modular construction is the focal point. No question mark. This is sophisticated graphic design, not an infographic.",
+      "original": "originals/do-i-need-a-developer.png",
+      "web": "/guides/covers/do-i-need-a-developer.webp",
+      "thumbnail": "/guides/covers/do-i-need-a-developer-800.webp"
+    },
+    {
+      "slug": "how-to-hire-a-lovable-expert",
+      "title": "How to hire a Lovable expert",
+      "sourceUrl": "https://pr-177038-tomgandhi-lgtm.beta.lovable.dev/guides/how-to-hire-a-lovable-expert",
+      "alt": "Three paper profile cards with a magnifying glass highlighting one expert.",
+      "prompt": "Use case: ads-marketing. Create one finished premium editorial illustration for a Lovable guide cover. Landscape 16:9, 1920 by 1080 desired. This is one of a cohesive four-cover family. Art direction: bold, extremely restrained, mostly flat graphic cut-paper editorial artwork. Warm near-white background exactly #f7f4ed. Matte ivory paper cutout shapes with subtle real paper edge texture and very slight contact shadows, charcoal #1b1b1b structure, a single smooth blue #4f88ff to pink #fd2980 to orange #ff8f1b color passage integrated into the main motif. Precise clean curves, modern confident composition, generous intentional negative space. It must read at thumbnail scale. Main subject approximately 65% of the frame width. Front-on or overhead, no perspective, no 3D render, no scene or room. Do not add title, label, letters, numbers, words, watermark, decorative dots, sparkles, confetti, stock icons, frames or company logos. Avoid glossy plastic, cartoon, generic SaaS dashboard panels and busy collage. The complete artwork itself is the deliverable, not a picture of a cover.\nSubject: choosing the right expert. Compose a beautiful fan of three large ivory profile cards with only a simple circular dark silhouette on each, no UI rows or text. Their tops have a broad graphic color band, each a portion of the shared blue-pink-orange passage. The forward middle card is picked out by one oversized charcoal circular magnifying glass, lying flat over its silhouette, with a strong diagonal handle toward the lower right. Make the lens completely clear. Strong cropped-paper shapes, balanced irregular spacing, one clear selected focal profile, no detailed human faces.",
+      "original": "originals/how-to-hire-a-lovable-expert.png",
+      "web": "/guides/covers/how-to-hire-a-lovable-expert.webp",
+      "thumbnail": "/guides/covers/how-to-hire-a-lovable-expert-800.webp"
+    },
+    {
+      "slug": "how-to-make-money-building-with-lovable",
+      "title": "How to make money building with Lovable",
+      "sourceUrl": "https://pr-177038-tomgandhi-lgtm.beta.lovable.dev/guides/how-to-make-money-building-with-lovable",
+      "alt": "Colorful rising steps and a dark upward arrow.",
+      "prompt": "Use case: ads-marketing. Create one finished premium editorial illustration for a Lovable guide cover. Landscape 16:9, 1920 by 1080 desired. This is one of a cohesive four-cover family. Art direction: bold, extremely restrained, mostly flat graphic cut-paper editorial artwork. Warm near-white background exactly #f7f4ed. Matte ivory paper cutout shapes with subtle real paper edge texture and very slight contact shadows, charcoal #1b1b1b structure, a single smooth blue #4f88ff to pink #fd2980 to orange #ff8f1b color passage integrated into the main motif. Precise clean curves, modern confident composition, generous intentional negative space. It must read at thumbnail scale. Main subject approximately 65% of the frame width. Front-on or overhead, no perspective, no 3D render, no scene or room. Do not add title, label, letters, numbers, words, watermark, decorative dots, sparkles, confetti, stock icons, frames or company logos. Avoid glossy plastic, cartoon, generic SaaS dashboard panels and busy collage. The complete artwork itself is the deliverable, not a picture of a cover.\nSubject: turning a building skill into a growing business. An elegant ascending series of five broad flat graphic steps made of layered paper, going from lower left to upper right, moving from blue through pink to orange. A single strong charcoal zigzag growth path follows the same rising rhythm, finishing in an oversized beautifully cut arrowhead near upper right. A few ivory rounded modular app-like tiles are integrated into the broad steps, no text or tiny details. Make this feel like a bold print-editorial illustration about building momentum, not a financial chart or a stack of coins. No axes, numbers, currency signs, money or dollar bills.",
+      "original": "originals/how-to-make-money-building-with-lovable.png",
+      "web": "/guides/covers/how-to-make-money-building-with-lovable.webp",
+      "thumbnail": "/guides/covers/how-to-make-money-building-with-lovable-800.webp"
+    },
+    {
+      "slug": "how-to-become-a-certified-lovable-expert",
+      "title": "How to become a certified Lovable expert",
+      "sourceUrl": "https://pr-177038-tomgandhi-lgtm.beta.lovable.dev/guides/how-to-become-a-certified-lovable-expert",
+      "alt": "A paper rosette with a checkmark and dark ribbon tails.",
+      "prompt": "Use case: ads-marketing. Create one finished premium editorial illustration for a Lovable guide cover. Landscape 16:9, 1920 by 1080 desired. This is one of a cohesive four-cover family. Art direction: bold, extremely restrained, mostly flat graphic cut-paper editorial artwork. Warm near-white background exactly #f7f4ed. Matte ivory paper cutout shapes with subtle real paper edge texture and very slight contact shadows, charcoal #1b1b1b structure, a single smooth blue #4f88ff to pink #fd2980 to orange #ff8f1b color passage integrated into the main motif. Precise clean curves, modern confident composition, generous intentional negative space. It must read at thumbnail scale. Main subject approximately 65% of the frame width. Front-on or overhead, no perspective, no 3D render, no scene or room. Do not add title, label, letters, numbers, words, watermark, decorative dots, sparkles, confetti, stock icons, frames or company logos. Avoid glossy plastic, cartoon, generic SaaS dashboard panels and busy collage. The complete artwork itself is the deliverable, not a picture of a cover.\nSubject: mastering a craft and being recognized as a certified expert. One oversized, refined circular rosette cut from layered ivory paper with broad sculptural scallops, perfectly frontal. The central circle has the blue-to-pink-to-orange brand color passage and one thick ivory checkmark. Two very broad charcoal paper ribbon tails extend below at restrained asymmetric angles. Use just three material layers; extremely clean silhouette and striking graphic proportions. It is an editorial certification metaphor, not a fake Lovable badge or logo. No stars, no seals with text, no tiny scallops, no additional objects.",
+      "original": "originals/how-to-become-a-certified-lovable-expert.png",
+      "web": "/guides/covers/how-to-become-a-certified-lovable-expert.webp",
+      "thumbnail": "/guides/covers/how-to-become-a-certified-lovable-expert-800.webp"
+    }
+  ]
+}

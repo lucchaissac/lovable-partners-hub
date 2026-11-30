@@ -1,0 +1,90 @@
+[
+  {
+    "title": "Do i need a developer",
+    "slug": "do-i-need-a-developer",
+    "sourceUrl": "https://pr-177038-tomgandhi-lgtm.beta.lovable.dev/guides/do-i-need-a-developer",
+    "src": "/guides/covers/do-i-need-a-developer.webp",
+    "srcSet": "/guides/covers/do-i-need-a-developer-800.webp 800w, /guides/covers/do-i-need-a-developer.webp 1600w",
+    "width": 1600,
+    "height": 900,
+    "alt": "Colorful building blocks enclosed by dark code braces.",
+    "sizes": [
+      {
+        "width": 1600,
+        "height": 900,
+        "bytes": 54184
+      },
+      {
+        "width": 800,
+        "height": 450,
+        "bytes": 13862
+      }
+    ]
+  },
+  {
+    "title": "How to hire a Lovable expert",
+    "slug": "how-to-hire-a-lovable-expert",
+    "sourceUrl": "https://pr-177038-tomgandhi-lgtm.beta.lovable.dev/guides/how-to-hire-a-lovable-expert",
+    "src": "/guides/covers/how-to-hire-a-lovable-expert.webp",
+    "srcSet": "/guides/covers/how-to-hire-a-lovable-expert-800.webp 800w, /guides/covers/how-to-hire-a-lovable-expert.webp 1600w",
+    "width": 1600,
+    "height": 900,
+    "alt": "Three paper profile cards with a magnifying glass highlighting one expert.",
+    "sizes": [
+      {
+        "width": 1600,
+        "height": 900,
+        "bytes": 70470
+      },
+      {
+        "width": 800,
+        "height": 450,
+        "bytes": 21344
+      }
+    ]
+  },
+  {
+    "title": "How to make money building with Lovable",
+    "slug": "how-to-make-money-building-with-lovable",
+    "sourceUrl": "https://pr-177038-tomgandhi-lgtm.beta.lovable.dev/guides/how-to-make-money-building-with-lovable",
+    "src": "/guides/covers/how-to-make-money-building-with-lovable.webp",
+    "srcSet": "/guides/covers/how-to-make-money-building-with-lovable-800.webp 800w, /guides/covers/how-to-make-money-building-with-lovable.webp 1600w",
+    "width": 1600,
+    "height": 900,
+    "alt": "Colorful rising steps and a dark upward arrow.",
+    "sizes": [
+      {
+        "width": 1600,
+        "height": 900,
+        "bytes": 82972
+      },
+      {
+        "width": 800,
+        "height": 450,
+        "bytes": 17902
+      }
+    ]
+  },
+  {
+    "title": "How to become a certified Lovable expert",
+    "slug": "how-to-become-a-certified-lovable-expert",
+    "sourceUrl": "https://pr-177038-tomgandhi-lgtm.beta.lovable.dev/guides/how-to-become-a-certified-lovable-expert",
+    "src": "/guides/covers/how-to-become-a-certified-lovable-expert.webp",
+    "srcSet": "/guides/covers/how-to-become-a-certified-lovable-expert-800.webp 800w, /guides/covers/how-to-become-a-certified-lovable-expert.webp 1600w",
+    "width": 1600,
+    "height": 900,
+    "alt": "A paper rosette with a checkmark and dark ribbon tails.",
+    "sizes": [
+      {
+        "width": 1600,
+        "height": 900,
+        "bytes": 40314
+      },
+      {
+        "width": 800,
+        "height": 450,
+        "bytes": 12100
+      }
+    ]
+  }
+]

@@ -89,8 +89,8 @@ function plate(size, radius, depth, bevel, material, z = 0) {
 const titanium = new THREE.MeshPhysicalMaterial({ color: '#9ba2ac', metalness: 1, roughness: 0.2, clearcoat: 0.25 });
 plate(3.6, 0.88, 0.2, 0.07, titanium);
 const enamel = new THREE.MeshPhysicalMaterial({ color: '#08090c', metalness: 0.2, roughness: 0.48, clearcoat: 0.08, envMapIntensity: 0.25 });
-// Original Lovable motion, mapped to the curved front with a quiet enamel finish.
-// Its prepared poster also covers loading, blocked playback and reduced motion.
+// Original Lovable motion lights a virtual studio panel reflected by the black
+// front face. The white heart stays independent of the colored reflection.
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const gradientPoster = await new THREE.TextureLoader().loadAsync('/gallery/motion-4.webp');
 gradientPoster.colorSpace = THREE.SRGBColorSpace;
@@ -106,24 +106,17 @@ gradientVideo.src = '/gallery/motion-4-960.mp4';
 document.body.append(gradientVideo);
 const gradientTexture = new THREE.VideoTexture(gradientVideo);
 gradientTexture.colorSpace = THREE.SRGBColorSpace;
-for (const texture of [gradientPoster, gradientTexture]) {
-  texture.repeat.set(0.5, 0.5);
-  texture.offset.set(0.25, 0.25);
-}
-const frontEnamel = new THREE.MeshPhysicalMaterial({
-  color: '#eeeeee', map: gradientPoster, metalness: 0.12, roughness: 0.3,
-  clearcoat: 0.4, clearcoatRoughness: 0.2, envMapIntensity: 0.3,
-  emissive: '#ffffff', emissiveMap: gradientPoster, emissiveIntensity: 0.2,
-});
-const frontPlate = plate(3.5, 0.82, 0.01, 0.028, frontEnamel, 0.15);
-const frontPosition = frontPlate.geometry.attributes.position;
-const frontUV = frontPlate.geometry.attributes.uv;
-for (let i = 0; i < frontPosition.count; i++) {
-  frontUV.setXY(i, (frontPosition.getX(i) + 1.778) / 3.556, (frontPosition.getY(i) + 1.778) / 3.556);
-}
+const brandReflection = {
+  uBrandReflection: { value: gradientPoster },
+  uBrandVideoDecode: { value: 0 },
+  uBrandReflectionBlur: { value: 0.04 * 3 },
+};
+const frontMaterial = enamel.clone();
+plate(3.5, 0.82, 0.01, 0.028, frontMaterial, 0.15);
 function updateGradientTexture() {
   const texture = !reducedMotion.matches && gradientVideo.readyState >= 2 ? gradientTexture : gradientPoster;
-  frontEnamel.map = texture; frontEnamel.emissiveMap = texture; frontEnamel.needsUpdate = true;
+  brandReflection.uBrandReflection.value = texture;
+  brandReflection.uBrandVideoDecode.value = texture === gradientTexture ? 1 : 0;
 }
 gradientVideo.addEventListener('loadeddata', updateGradientTexture);
 reducedMotion.addEventListener('change', updateGradientTexture);
@@ -159,41 +152,56 @@ function fitHeartGeometry(geometry) {
   return smoothBevels(geometry);
 }
 const heartGeometry = fitHeartGeometry(new THREE.ExtrudeGeometry(heart, { depth: 0.35, bevelEnabled: true, bevelThickness: 0.35, bevelSize: 3, bevelSegments: 12, curveSegments: 64 }));
-const heartMesh = new THREE.Mesh(heartGeometry, new THREE.MeshPhysicalMaterial({ color: '#f7f7f5', metalness: 0.05, roughness: 0.22, clearcoat: 0.4, clearcoatRoughness: 0.12, envMapIntensity: 0.6 }));
+const heartMaterial = new THREE.MeshPhysicalMaterial({
+  color: '#f7f7f5', metalness: 0.3, roughness: 0.22,
+  clearcoat: 0.4, clearcoatRoughness: 0.12, envMapIntensity: 0.6,
+});
+// Trace the reflected viewing ray to a fixed colored softbox. The color slides
+// over the curved surface as the badge turns, rather than sticking to its UVs.
+frontMaterial.onBeforeCompile = shader => {
+  Object.assign(shader.uniforms, brandReflection);
+  shader.vertexShader = `varying vec3 vBrandWorldPosition;\n${shader.vertexShader}`.replace(
+    '#include <project_vertex>',
+    '#include <project_vertex>\nvBrandWorldPosition = (modelMatrix * vec4(transformed, 1.0)).xyz;',
+  );
+  shader.fragmentShader = `
+    uniform sampler2D uBrandReflection;
+    uniform float uBrandVideoDecode;
+    uniform float uBrandReflectionBlur;
+    varying vec3 vBrandWorldPosition;
+    vec3 sampleBrandPanel(vec2 panelUV) {
+      vec2 inside = smoothstep(vec2(0.0), vec2(0.16), panelUV)
+        * (1.0 - smoothstep(vec2(0.84), vec2(1.0), panelUV));
+      // Keep the centered 2x crop inside the reflected light source.
+      vec3 color = texture2D(uBrandReflection, clamp(panelUV, 0.0, 1.0) * 0.5 + 0.25).rgb;
+      if (uBrandVideoDecode > 0.5) {
+        color = mix(pow((color + 0.055) / 1.055, vec3(2.4)), color / 12.92, lessThanEqual(color, vec3(0.04045)));
+      }
+      return color * inside.x * inside.y;
+    }
+    ${shader.fragmentShader}
+  `.replace('#include <opaque_fragment>', `
+    vec3 brandRay = inverseTransformDirection(reflect(-geometryViewDir, normal), viewMatrix);
+    float brandDistance = (4.0 - vBrandWorldPosition.z) / max(brandRay.z, 0.001);
+    vec3 brandHit = vBrandWorldPosition + brandRay * brandDistance;
+    vec2 brandPanelUV = (brandHit.xy - vec2(-0.35, 0.35)) / vec2(6.4, 5.0) + 0.5;
+    float brandMask = smoothstep(0.05, 0.3, brandRay.z);
+    vec2 blurX = vec2(uBrandReflectionBlur, 0.0), blurY = vec2(0.0, uBrandReflectionBlur);
+    vec3 brandColor = sampleBrandPanel(brandPanelUV) * 4.0;
+    brandColor += (sampleBrandPanel(brandPanelUV + blurX) + sampleBrandPanel(brandPanelUV - blurX)
+      + sampleBrandPanel(brandPanelUV + blurY) + sampleBrandPanel(brandPanelUV - blurY)) * 2.0;
+    brandColor += sampleBrandPanel(brandPanelUV + blurX + blurY) + sampleBrandPanel(brandPanelUV + blurX - blurY)
+      + sampleBrandPanel(brandPanelUV - blurX + blurY) + sampleBrandPanel(brandPanelUV - blurX - blurY);
+    brandColor /= 16.0;
+    float brandFresnel = 0.16 + 0.84 * pow(1.0 - clamp(dot(normal, geometryViewDir), 0.0, 1.0), 4.0);
+    outgoingLight += brandColor * brandMask * brandFresnel * 2.2;
+    #include <opaque_fragment>
+  `);
+};
+frontMaterial.customProgramCacheKey = () => 'lovable-face-reflection-v3';
+const heartMesh = new THREE.Mesh(heartGeometry, heartMaterial);
 heartMesh.position.set(0, 0, 0.1835);
 badge.add(heartMesh);
-
-// A real, constant-width metal setting follows the original heart contour.
-// Its upper lip sits just above the white enamel, like a cloisonné award badge.
-// Offsetting the path keeps a uniform border; scaling a second heart would not.
-const contour = heart.getPoints(96).filter((point, index, points) => !index || point.distanceToSquared(points[index - 1]) > 1e-10);
-if (contour[0].distanceToSquared(contour.at(-1)) < 1e-10) contour.pop();
-const signedArea = contour.reduce((area, point, i) => {
-  const next = contour[(i + 1) % contour.length];
-  return area + point.x * next.y - next.x * point.y;
-}, 0);
-const direction = Math.sign(signedArea);
-const outerContour = contour.map((point, i) => {
-  const previous = contour[(i + contour.length - 1) % contour.length];
-  const next = contour[(i + 1) % contour.length];
-  const incoming = point.clone().sub(previous).normalize(), outgoing = next.clone().sub(point).normalize();
-  const firstNormal = new THREE.Vector2(incoming.y, -incoming.x).multiplyScalar(direction);
-  const secondNormal = new THREE.Vector2(outgoing.y, -outgoing.x).multiplyScalar(direction);
-  return point.clone().add(firstNormal.clone().add(secondNormal).multiplyScalar(2.8 / Math.max(0.1, 1 + firstNormal.dot(secondNormal))));
-});
-const heartSetting = new THREE.Shape(outerContour);
-heartSetting.closePath();
-const enamelOpening = new THREE.Path(contour);
-enamelOpening.closePath();
-heartSetting.holes.push(enamelOpening);
-const heartRimGeometry = fitHeartGeometry(new THREE.ExtrudeGeometry(heartSetting, {
-  depth: 1.15, bevelEnabled: true, bevelThickness: 0.3, bevelSize: 0.45, bevelSegments: 6, curveSegments: 64,
-}));
-const heartRim = new THREE.Mesh(heartRimGeometry, new THREE.MeshPhysicalMaterial({
-  color: '#969aa3', metalness: 0.9, roughness: 0.23, clearcoat: 0.4, clearcoatRoughness: 0.16,
-}));
-heartRim.position.set(0, 0, 0.1905);
-badge.add(heartRim);
 
 await prepareTypography();
 function textureFromCanvas(draw, width = 2048, height = 2048) {

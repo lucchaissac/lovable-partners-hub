@@ -101,7 +101,7 @@ heart.bezierCurveTo(71.1884, 34.0361, 82.2357, 45.0781, 82.2357, 58.6989);
 heart.bezierCurveTo(82.2357, 72.32, 71.1884, 83.3616, 57.5613, 83.3616);
 heart.lineTo(0, 83.3616); heart.lineTo(0, 24.6628);
 heart.bezierCurveTo(0, 11.0419, 11.0472, 0, 24.6746, 0); heart.closePath();
-const heartGeometry = new THREE.ExtrudeGeometry(heart, { depth: 3, bevelEnabled: true, bevelThickness: 3, bevelSize: 3, bevelSegments: 12, curveSegments: 64 });
+const heartGeometry = new THREE.ExtrudeGeometry(heart, { depth: 1.8, bevelEnabled: true, bevelThickness: 1.6, bevelSize: 3, bevelSegments: 12, curveSegments: 64 });
 heartGeometry.translate(-82.2357 / 2, -83.3616 / 2, 0);
 heartGeometry.scale(0.024, -0.024, 0.024);
 // Reflecting Y reverses winding; repair it so the front remains lit and visible.
@@ -120,8 +120,8 @@ if (indices) {
 }
 heartGeometry.computeVertexNormals();
 smoothBevels(heartGeometry);
-const heartMesh = new THREE.Mesh(heartGeometry, new THREE.MeshPhysicalMaterial({ color: '#e9edf2', metalness: 0.88, roughness: 0.24, clearcoat: 0.35 }));
-heartMesh.position.set(0, 0, 0.24);
+const heartMesh = new THREE.Mesh(heartGeometry, new THREE.MeshPhysicalMaterial({ color: '#101216', metalness: 0.65, roughness: 0.17, clearcoat: 0.4, clearcoatRoughness: 0.12, envMapIntensity: 0.85 }));
+heartMesh.position.set(0, 0, 0.21);
 badge.add(heartMesh);
 
 await prepareTypography();
@@ -134,7 +134,7 @@ function textureFromCanvas(draw, width = 2048, height = 2048) {
   return texture;
 }
 function decal(texture, width, height, z, back = false) {
-  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(width, height), new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false, toneMapped: false }));
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(width, height), new THREE.MeshBasicMaterial({ map: texture, color: '#505156', transparent: true, depthWrite: false, toneMapped: false }));
   mesh.position.z = z; if (back) mesh.rotation.y = Math.PI;
   badge.add(mesh); return mesh;
 }

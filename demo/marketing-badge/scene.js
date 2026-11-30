@@ -106,6 +106,10 @@ gradientVideo.src = '/gallery/motion-4-960.mp4';
 document.body.append(gradientVideo);
 const gradientTexture = new THREE.VideoTexture(gradientVideo);
 gradientTexture.colorSpace = THREE.SRGBColorSpace;
+for (const texture of [gradientPoster, gradientTexture]) {
+  texture.repeat.set(0.5, 0.5);
+  texture.offset.set(0.25, 0.25);
+}
 const frontEnamel = new THREE.MeshPhysicalMaterial({
   color: '#eeeeee', map: gradientPoster, metalness: 0.12, roughness: 0.3,
   clearcoat: 0.4, clearcoatRoughness: 0.2, envMapIntensity: 0.3,
@@ -154,9 +158,9 @@ function fitHeartGeometry(geometry) {
   geometry.computeVertexNormals();
   return smoothBevels(geometry);
 }
-const heartGeometry = fitHeartGeometry(new THREE.ExtrudeGeometry(heart, { depth: 1.8, bevelEnabled: true, bevelThickness: 1.6, bevelSize: 3, bevelSegments: 12, curveSegments: 64 }));
+const heartGeometry = fitHeartGeometry(new THREE.ExtrudeGeometry(heart, { depth: 0.35, bevelEnabled: true, bevelThickness: 0.35, bevelSize: 3, bevelSegments: 12, curveSegments: 64 }));
 const heartMesh = new THREE.Mesh(heartGeometry, new THREE.MeshPhysicalMaterial({ color: '#f7f7f5', metalness: 0.05, roughness: 0.22, clearcoat: 0.4, clearcoatRoughness: 0.12, envMapIntensity: 0.6 }));
-heartMesh.position.set(0, 0, 0.21);
+heartMesh.position.set(0, 0, 0.1835);
 badge.add(heartMesh);
 
 // A real, constant-width metal setting follows the original heart contour.
@@ -183,12 +187,12 @@ const enamelOpening = new THREE.Path(contour);
 enamelOpening.closePath();
 heartSetting.holes.push(enamelOpening);
 const heartRimGeometry = fitHeartGeometry(new THREE.ExtrudeGeometry(heartSetting, {
-  depth: 4, bevelEnabled: true, bevelThickness: 0.45, bevelSize: 0.45, bevelSegments: 6, curveSegments: 64,
+  depth: 1.15, bevelEnabled: true, bevelThickness: 0.3, bevelSize: 0.45, bevelSegments: 6, curveSegments: 64,
 }));
 const heartRim = new THREE.Mesh(heartRimGeometry, new THREE.MeshPhysicalMaterial({
   color: '#969aa3', metalness: 0.9, roughness: 0.23, clearcoat: 0.4, clearcoatRoughness: 0.16,
 }));
-heartRim.position.set(0, 0, 0.195);
+heartRim.position.set(0, 0, 0.1905);
 badge.add(heartRim);
 
 await prepareTypography();

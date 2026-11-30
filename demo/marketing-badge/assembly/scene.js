@@ -1,6 +1,6 @@
 import { prepareTypography, badgeGeometry } from '../../../src/badges.js';
 import { createAssemblyMaterials } from './materials.js';
-import { assemblyPose, presentationPose, cycleDuration } from './motion.js';
+import { assemblyPose, presentationPose, cycleDuration, assemblyComplete, departureStart } from './motion.js';
 
 // A separate local exploration; the original curved medal remains untouched.
 const threeUrl = new URL('/ambassadors/scene/vendor/three.module.js', location.origin).href;
@@ -182,9 +182,9 @@ function animate(now) {
   const damping = 1 - Math.exp(-12 * dt);
   yaw += (targetYaw - yaw) * damping; pitch += (targetPitch - pitch) * damping;
   orbit.rotation.set(pitch, yaw, 0);
-  const nextPhase = reducedMotion.matches ? 'still' : time < 3.95 ? 'assembly' : time < 8 ? 'complete' : 'departure';
+  const nextPhase = reducedMotion.matches ? 'still' : time < assemblyComplete ? 'assembly' : time < departureStart ? 'complete' : 'departure';
   if (phase !== nextPhase) { phase = nextPhase; document.documentElement.dataset.phase = phase; }
-  materials.setPlayback(!paused && !reducedMotion.matches && time < 9.9);
+  materials.setPlayback(!paused && !reducedMotion.matches);
   renderer.render(scene, camera); frame = requestAnimationFrame(animate);
 }
 document.addEventListener('visibilitychange', () => {

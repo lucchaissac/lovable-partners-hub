@@ -134,28 +134,62 @@ heart.bezierCurveTo(71.1884, 34.0361, 82.2357, 45.0781, 82.2357, 58.6989);
 heart.bezierCurveTo(82.2357, 72.32, 71.1884, 83.3616, 57.5613, 83.3616);
 heart.lineTo(0, 83.3616); heart.lineTo(0, 24.6628);
 heart.bezierCurveTo(0, 11.0419, 11.0472, 0, 24.6746, 0); heart.closePath();
-const heartGeometry = new THREE.ExtrudeGeometry(heart, { depth: 1.8, bevelEnabled: true, bevelThickness: 1.6, bevelSize: 3, bevelSegments: 12, curveSegments: 64 });
-heartGeometry.translate(-82.2357 / 2, -83.3616 / 2, 0);
-heartGeometry.scale(0.024, -0.024, 0.024);
-// Reflecting Y reverses winding; repair it so the front remains lit and visible.
-const indices = heartGeometry.index;
-if (indices) {
-  for (let i = 0; i < indices.count; i += 3) { const b = indices.getX(i + 1); indices.setX(i + 1, indices.getX(i + 2)); indices.setX(i + 2, b); }
-} else {
-  for (const attribute of Object.values(heartGeometry.attributes)) {
-    for (let i = 0; i < attribute.count; i += 3) {
-      for (let j = 0; j < attribute.itemSize; j++) {
-        const a = (i + 1) * attribute.itemSize + j, b = (i + 2) * attribute.itemSize + j;
-        [attribute.array[a], attribute.array[b]] = [attribute.array[b], attribute.array[a]];
+function fitHeartGeometry(geometry) {
+  geometry.translate(-82.2357 / 2, -83.3616 / 2, 0);
+  geometry.scale(0.024, -0.024, 0.024);
+  // Reflecting Y reverses winding; repair it for both enamel and metal.
+  const indices = geometry.index;
+  if (indices) {
+    for (let i = 0; i < indices.count; i += 3) { const b = indices.getX(i + 1); indices.setX(i + 1, indices.getX(i + 2)); indices.setX(i + 2, b); }
+  } else {
+    for (const attribute of Object.values(geometry.attributes)) {
+      for (let i = 0; i < attribute.count; i += 3) {
+        for (let j = 0; j < attribute.itemSize; j++) {
+          const a = (i + 1) * attribute.itemSize + j, b = (i + 2) * attribute.itemSize + j;
+          [attribute.array[a], attribute.array[b]] = [attribute.array[b], attribute.array[a]];
+        }
       }
     }
   }
+  geometry.computeVertexNormals();
+  return smoothBevels(geometry);
 }
-heartGeometry.computeVertexNormals();
-smoothBevels(heartGeometry);
+const heartGeometry = fitHeartGeometry(new THREE.ExtrudeGeometry(heart, { depth: 1.8, bevelEnabled: true, bevelThickness: 1.6, bevelSize: 3, bevelSegments: 12, curveSegments: 64 }));
 const heartMesh = new THREE.Mesh(heartGeometry, new THREE.MeshPhysicalMaterial({ color: '#f7f7f5', metalness: 0.05, roughness: 0.22, clearcoat: 0.4, clearcoatRoughness: 0.12, envMapIntensity: 0.6 }));
 heartMesh.position.set(0, 0, 0.21);
 badge.add(heartMesh);
+
+// A real, constant-width metal setting follows the original heart contour.
+// Its upper lip sits just above the white enamel, like a cloisonné award badge.
+// Offsetting the path keeps a uniform border; scaling a second heart would not.
+const contour = heart.getPoints(96).filter((point, index, points) => !index || point.distanceToSquared(points[index - 1]) > 1e-10);
+if (contour[0].distanceToSquared(contour.at(-1)) < 1e-10) contour.pop();
+const signedArea = contour.reduce((area, point, i) => {
+  const next = contour[(i + 1) % contour.length];
+  return area + point.x * next.y - next.x * point.y;
+}, 0);
+const direction = Math.sign(signedArea);
+const outerContour = contour.map((point, i) => {
+  const previous = contour[(i + contour.length - 1) % contour.length];
+  const next = contour[(i + 1) % contour.length];
+  const incoming = point.clone().sub(previous).normalize(), outgoing = next.clone().sub(point).normalize();
+  const firstNormal = new THREE.Vector2(incoming.y, -incoming.x).multiplyScalar(direction);
+  const secondNormal = new THREE.Vector2(outgoing.y, -outgoing.x).multiplyScalar(direction);
+  return point.clone().add(firstNormal.clone().add(secondNormal).multiplyScalar(2.8 / Math.max(0.1, 1 + firstNormal.dot(secondNormal))));
+});
+const heartSetting = new THREE.Shape(outerContour);
+heartSetting.closePath();
+const enamelOpening = new THREE.Path(contour);
+enamelOpening.closePath();
+heartSetting.holes.push(enamelOpening);
+const heartRimGeometry = fitHeartGeometry(new THREE.ExtrudeGeometry(heartSetting, {
+  depth: 4, bevelEnabled: true, bevelThickness: 0.45, bevelSize: 0.45, bevelSegments: 6, curveSegments: 64,
+}));
+const heartRim = new THREE.Mesh(heartRimGeometry, new THREE.MeshPhysicalMaterial({
+  color: '#969aa3', metalness: 0.9, roughness: 0.23, clearcoat: 0.4, clearcoatRoughness: 0.16,
+}));
+heartRim.position.set(0, 0, 0.195);
+badge.add(heartRim);
 
 await prepareTypography();
 function textureFromCanvas(draw, width = 2048, height = 2048) {

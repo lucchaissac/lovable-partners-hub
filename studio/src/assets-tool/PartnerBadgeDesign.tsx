@@ -41,7 +41,7 @@ export function PartnerBadgeDesign({block,settings,src,locked,onChange,onAppeara
   return <aside id="html-element-design" className="hcs-design-design-panel partner-badge-panel" aria-label="Partner badge design" onKeyDown={event=>{if(event.key==='Escape'){event.stopPropagation();onClose();}}}>
     <DesignPanelHeader title="Partner badge" locked={locked} closeLabel="Close badge design" onClose={onClose}/>
     <div className="hcs-design-design-body"><fieldset disabled={locked||uploading} className="partner-badge-fields" aria-label="Badge content" aria-busy={busy||uploading}>
-      <div className="partner-badge-preview"><img src={src} alt="Badge preview"/></div>
+      <div className="partner-badge-preview" data-treatment={settings.treatment}><img src={src} alt="Badge preview"/></div>
       <label className="partner-badge-field"><span>Format</span><span className="partner-badge-select"><select aria-label="Badge format" value={draft.format} onChange={event=>chooseFormat(event.target.value as PartnerBadgeSettings['format'])}>{badgeFormats.map(format=><option key={format} value={format}>{badgeFormatName(format)}</option>)}</select><Icon name="chevron-down" size={14}/></span></label>
       {!expert&&<div className="partner-badge-section"><h3>Partnership block</h3>{textFields('role',['First line','Second line'])}</div>}
       <div className="partner-badge-section"><h3>{expert?'Status block':'Tier block'}</h3>{textFields('detail',[expert?'Status':'Tier','Year'])}</div>

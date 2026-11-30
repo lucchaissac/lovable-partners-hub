@@ -30,7 +30,7 @@ import { assetTheme } from './websiteTokens';
 import { readStudioConfig, studioApi } from '../studio/client';
 
 import { AssetCanvas } from './AssetCanvas';
-import {workspaceTemplateAsset} from './assetTemplates';
+import {workspaceTemplateAssets} from './assetTemplates';
 import {assetPages,currentAnimationSequence,linkAssetPages,restoreAssetArrangement,animateAssetPages,insertAssetPages,replaceAssetPage,moveAssetPages,removeAssetPages,duplicateAssetPages,MAX_ASSET_PAGES} from './assetSeries';
 import { AssetLibrary } from './AssetLibrary';
 import { badgeAsset, starterAsset } from './starter';
@@ -195,6 +195,14 @@ function AssetPageContent() {
     let cancelled = false;
     setLoading(true);
     const opening=async()=>{
+      if(import.meta.env.DEV&&studioWorkspace==='partners'&&requestedBadge.startsWith('partner-kit')){
+        const {partnerKitAssets}=await import('./partnerKit');
+        const pages=await partnerKitAssets(requestedBadge);
+        if(cancelled)return;
+        await saveAssets(owner,pages,{shouldCommit:()=>!cancelled});
+        if(cancelled)return;
+        setRecent(pages);put(pages[0]);return;
+      }
       if(import.meta.env.DEV&&studioWorkspace==='lovable'&&requestedBadge==='screen-demo'){
         const {screenDemoAsset}=await import('./screenDemo');
         const next=await screenDemoAsset();
@@ -654,7 +662,7 @@ function AssetPageContent() {
         setVisual(undefined);setReviewCandidate(undefined);setHistoryVersion(value=>value+1);
         return;
       }
-      let next:AssetDocument;
+      let next:AssetDocument,added:AssetDocument[]|undefined;
       if(kind==='blank'||kind==='duplicate'){
         next=structuredClone(source);next.id=crypto.randomUUID();next.updatedAt=Date.now();next.title=kind==='blank'?'Untitled asset':`${source.title.slice(0,93)} · Copy`;
         if(kind==='blank'){
@@ -662,10 +670,10 @@ function AssetPageContent() {
           for(const page of editor.pages)for(const section of page.sections)section.columns=section.columns.map(()=>[]);
           next={...next,editor,community:undefined,layouts:undefined};
         }
-      }else next=await workspaceTemplateAsset(studioWorkspace,kind,source);
+      }else {added=await workspaceTemplateAssets(studioWorkspace,kind,source);next=added[0];}
       await saves.current;
       const latest=assetPages(current.current,await listAssets(owner));
-      const updated=insertAssetPages(latest,afterId,[next]);await saveAssets(owner,updated);
+      const updated=insertAssetPages(latest,afterId,added??[next]);await saveAssets(owner,updated);
       if(!mounted.current)return;
       pageHistory.current.set(current.current.id,{past:past.current,future:future.current});past.current=[];future.current=[];
       setPageArrangement(undefined);setRecent([...updated,...all.filter(page=>!updated.some(item=>item.id===page.id))]);put(updated.find(page=>page.id===next.id)!);

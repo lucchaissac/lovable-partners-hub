@@ -1,3 +1,4 @@
+import {PartnerQrDesign} from '../assets-tool/PartnerQrDesign';
 import {textShortcut,toggleCanvasTextMark} from './textShortcuts';
 import {MediaWindowDesign} from './MediaWindowDesign';
 import {IconDesignControls} from './IconDesignControls';
@@ -554,13 +555,13 @@ export function useHtmlCanvasSelection({ root, state, pageId, editable, zoom = 1
           {one?.kind==='shape'&&one.icon&&<Button size="sm" variant="ghost" aria-label="Filled icon" active={!!one.filled} onClick={()=>changeBlock({...one,filled:!one.filled})} leadingIcon={<Icon name="circle" size={16} fill={one.filled?'currentColor':'none'}/>}/>}
           {members.some(b=>b.editor?.groupId)&&toolButton('Ungroup elements','layers',()=>{const next=canvasLayerAction(source.current,ids,'ungroup');if(next!==source.current)save(next);})}
           {one?.kind==='media'&&one.format==='Video'&&toolButton('Play or pause video','play',()=>{const video=element(one.id)?.querySelector('video');if(video?.paused)void video.play().catch(()=>{});else video?.pause();})}
-          {one?.kind==='image'&&!one.badge&&!one.ambassador&&!one.brandRole&&!isTechArtwork(one)&&toolButton('Replace image','image',()=>onReplace(one.id),locked)}
+          {one?.kind==='image'&&!one.qr&&!one.badge&&!one.ambassador&&!one.brandRole&&!isTechArtwork(one)&&toolButton('Replace image','image',()=>onReplace(one.id),locked)}
           {multipleSections&&<>{toolButton('Move selected sections up','arrow-up',()=>action('up'),locked||!page.sections.some((s,i)=>sectionIds.includes(s.id)&&i>0&&!sectionIds.includes(page.sections[i-1].id)))}{toolButton('Move selected sections down','arrow-down',()=>action('down'),locked||!page.sections.some((s,i)=>sectionIds.includes(s.id)&&i<page.sections.length-1&&!sectionIds.includes(page.sections[i+1].id)))}</>}
           {makerDesign?.canInsert!==false&&!(fixedCanvas&&sectionSelection)&&toolButton('Duplicate selection','copy',()=>action('duplicate'),locked)}
           {!(fixedCanvas&&sectionSelection)&&toolButton('Delete selection','trash-2',()=>action('delete'),locked)}
           {!(fixedCanvas&&sectionSelection)&&<SelectionMenu open={menu} onOpenChange={setMenu} items={[
             ...(one?.kind==='text'?[{id:'bullet',label:one.value.list==='bullet'?'Remove bullet':'Add bullet',leadingIcon:<Icon name="list" size={16}/>,disabled:locked}]:[]),
-            ...(!communityCanvas&&studioWorkspace!=='lovable'&&studioWorkspace!=='tech-blog'&&one?.kind==='image'&&!one.badge&&!one.ambassador?[{id:'play-icon',label:one.value.playIcon?'Hide play icon':'Show play icon',disabled:locked}]:[]),
+            ...(!communityCanvas&&studioWorkspace!=='lovable'&&studioWorkspace!=='tech-blog'&&one?.kind==='image'&&!one.qr&&!one.badge&&!one.ambassador?[{id:'play-icon',label:one.value.playIcon?'Hide play icon':'Show play icon',disabled:locked}]:[]),
             ...(one?[{id:'edit',label:one.kind==='text'?'Edit text':'Edit content',leadingIcon:<Icon name="pencil" size={16}/>,disabled:locked}]:[]),
             ...(layeredSelection?layerItems:[{id:'up',label:'Move up',leadingIcon:<Icon name="arrow-up" size={16}/>,disabled:locked},{id:'down',label:'Move down',leadingIcon:<Icon name="arrow-down" size={16}/>,disabled:locked},{id:'first',label:'Move to beginning',disabled:locked},{id:'last',label:'Move to end',disabled:locked}]),
             {kind:'separator'}, {id:'duplicate',label:'Duplicate',leadingIcon:<Icon name="copy" size={16}/>,disabled:locked||makerDesign?.canInsert===false},
@@ -583,6 +584,7 @@ export function useHtmlCanvasSelection({ root, state, pageId, editable, zoom = 1
       if(source.current!==before)throw Error('The canvas changed while loading. Retry to keep your latest layout.');
       save(layoutPartnershipLogo(before,one.id,logo,ink,root.current?.clientWidth||1200));
     }} onClose={()=>{setDesign(false);host.closePanel();}}/>,host.panelHost)}
+    {selectionDesignActive&&one?.kind==='image'&&one.qr&&host.panelHost&&host.activeId==='html-selection'&&createPortal(<PartnerQrDesign key={one.id} block={one} locked={locked} onChange={changeBlock} onClose={()=>{setDesign(false);host.closePanel();}}/>,host.panelHost)}
     {selectionDesignActive&&one?.kind==='image'&&one.badge&&host.panelHost&&host.activeId==='html-selection'&&createPortal(<PartnerBadgeDesign key={one.id} block={one} settings={one.badge} src={one.value.src} locked={locked} onAppearanceChange={changeBlock}
       onChange={(badge:PartnerBadgeSettings,image)=>{
         const current=source.current.pages.flatMap(page=>page.sections.flatMap(section=>section.columns.flat())).find(block=>block.id===one.id);
@@ -595,7 +597,7 @@ export function useHtmlCanvasSelection({ root, state, pageId, editable, zoom = 1
       label={selectedGroup?'Group':`${members.length} ${multiKind==='text'?'texts':multiKind==='image'?'images':multiKind==='selection'?'elements':'shapes'}`} locked={locked} mixed={mixedAppearance(members)} multiple
       positionControls={<><SelectionPositionControls blocks={members} onChange={delta=>{if(!locked)save(translateCanvasSelection(source.current,ids,delta));}}/>{selectedGroup&&<SelectionScaleControls scale={members[0].editor?.groupScale??1} origin={scaleOrigin} onScale={scaleGroup} onOrigin={groupOrigin}/>}</>}
       onChange={(appearance:NonNullable<ElementFrame['appearance']>)=>save(patchSelectionAppearance(source.current,ids,appearance))} onClose={()=>{setDesign(false);host.closePanel();}}/></div>,host.panelHost)}
-    {selectionDesignActive&&one&&!(one.kind==='image'&&(one.badge||one.ambassador||one.brandRole==='partner'||((studioWorkspace==='tech-blog'||studioWorkspace==='ambassadors')&&isTechArtwork(one))))&&host.panelHost&&host.activeId==='html-selection'&&createPortal(<div className="hcs-ui" style={{height:'100%',display:'contents'}}><PresentationElementDesign
+    {selectionDesignActive&&one&&!(one.kind==='image'&&(one.qr||one.badge||one.ambassador||one.brandRole==='partner'||((studioWorkspace==='tech-blog'||studioWorkspace==='ambassadors')&&isTechArtwork(one))))&&host.panelHost&&host.activeId==='html-selection'&&createPortal(<div className="hcs-ui" style={{height:'100%',display:'contents'}}><PresentationElementDesign
       shape={{id:one.id,kind:one.kind==='text'?'text':one.kind==='image'?'image':one.kind==='shape'?one.shape:'rectangle',width:bounds?.width||100,height:bounds?.height||100,src:one.kind==='image'?one.value.src:undefined,appearance:{...(one.kind==='text'?{fill:one.value.color,fontFamily:'Camera Plain',fontSize:one.value.size,textAlign:one.value.align,fontWeight:one.value.runs.every(r=>r.bold)?700:400,italic:one.value.runs.length>0&&one.value.runs.every(r=>r.italic),underline:one.value.runs.length>0&&one.value.runs.every(r=>r.underline),lineHeight:one.value.style==='Heading 1'?102:one.value.style.startsWith('Heading')?112:150}:one.kind==='image'?{imageFit:'cover'}:{}),...one.editor?.appearance}}}
       label={one.kind==='text'?(one.value.runs.map(r=>r.text).join('').slice(0,60)||'Text'):one.kind==='image'?'Image':one.kind==='contacts'?'Contact cards':one.kind==='tasks'?'Checklist':one.kind==='media'&&one.format==='Video'?'Video':one.kind==='shape'&&one.icon?'Icon':one.kind==='shape'&&one.shape==='line'?'Line':'Element'} locked={locked}
       spacingAfter={one.editor?.spacingAfter??0} onSpacingAfter={(spacingAfter:number)=>changeBlock({...one,editor:{...one.editor,spacingAfter}})} onSpacingPreview={setSpacingPreview}

@@ -9,7 +9,7 @@ export async function renderPartnerBadge(settings: PartnerBadgeSettings) {
   const expert=settings.format.startsWith('expert');
   const role=settings.role.map((line,index)=>line.trim()||['Solution','Partner'][index]);
   const detail=settings.detail.map((line,index)=>line.trim()||(index?'2026':expert?'Expert':'Select'));
-  const svg=await makeExportSvg(settings.format,{roleLines:expert?detail:role,tierLines:detail,year:detail[1],tier:detail[0],partnerName:settings.partnerName,partnerImage:settings.partnerImage});
+  const svg=await makeExportSvg(settings.format,{roleLines:expert?detail:role,tierLines:detail,year:detail[1],tier:detail[0],partnerName:settings.partnerName,partnerImage:settings.partnerImage,treatment:settings.treatment??'white'});
   const image=new Image();image.src=`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;await image.decode();
   const canvas=document.createElement('canvas'),scale=Math.min(3,2400/Math.max(image.naturalWidth,image.naturalHeight));
   canvas.width=Math.ceil(image.naturalWidth*scale);canvas.height=Math.ceil(image.naturalHeight*scale);

@@ -44,6 +44,8 @@
 :root .make-home-new[data-hub-tooltip]::after { left: auto; right: 0; transform: none; }
 :root .make-home-icon[data-hub-tooltip]::after { left: 0; transform: none; }
 .make-home-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.make-home-template-categories { margin:0 0 24px;overflow-x:auto; }
+.make-home-template-categories[hidden] { display:none; }
 .make-home-item { min-width: 0; }
 .make-home-caption { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
 .make-home-caption > img { display: block; flex: none; border-radius: 50%; object-fit: cover; }

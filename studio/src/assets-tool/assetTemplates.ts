@@ -7,9 +7,10 @@ import type { AssetDocument } from './model';
 import { badgeFormatName, badgeFormats } from './partnerBadgeSettings';
 import { badgeAsset, starterAsset } from './starter';
 import { techStarterAsset } from './techAsset';
+import {partnerKitTemplates,isPartnerKitTemplate} from '../../../shared/partnerKitCatalog.mjs';
 
 export type AssetWorkspace = 'lovable' | 'partners' | 'ambassadors' | 'tech-blog';
-type AssetTemplate = { id: string; name: string; width: number; height: number };
+type AssetTemplate = { id: string; name: string; width: number; height: number; category?:string; pages?:number };
 
 /** Shared collection controls, with only this workspace's original templates. */
 export function workspaceAssetTemplates(workspace: AssetWorkspace): AssetTemplate[] {
@@ -22,6 +23,7 @@ export function workspaceAssetTemplates(workspace: AssetWorkspace): AssetTemplat
   return [
     { id: 'grow-your-business', name: 'Grow your business', width: 1200, height: 738 },
     ...badgeFormats.map(id => ({ id, name: badgeFormatName(id), width: 1200, height: 630 })),
+    ...(import.meta.env.DEV?partnerKitTemplates:[]),
   ];
 }
 
@@ -32,4 +34,13 @@ export async function workspaceTemplateAsset(workspace: AssetWorkspace, id?: str
   if (workspace === 'lovable') return brandStarterAsset(templateId);
   if (workspace === 'tech-blog') return techStarterAsset();
   return templateId === 'grow-your-business' ? starterAsset() : badgeAsset(templateId);
+}
+
+/** Collection templates insert every page, retaining the existing single-page routes. */
+export async function workspaceTemplateAssets(workspace:AssetWorkspace,id?:string,source?:AssetDocument):Promise<AssetDocument[]> {
+ if(import.meta.env.DEV&&workspace==='partners'&&isPartnerKitTemplate(id)){
+  const {partnerKitAssets}=await import('./partnerKit');
+  return partnerKitAssets(id!);
+ }
+ return [await workspaceTemplateAsset(workspace,id,source)];
 }

@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-30",
+  "workspace": "partners",
+  "supersedes": "The generated paper-cut cover direction was rejected. These covers use the actual Partners source system and are imported as an editable four-page collection into Make.",
+  "source": "src/badges.js, src/guidelines.js, studio/src/assets-tool/websiteTokens.ts, studio/src/assets-tool/starter.ts",
+  "badgeMetrics": {
+    "unit": 32,
+    "module": 5,
+    "text": 3,
+    "radius": 1.125,
+    "stroke": 0.125
+  },
+  "composition": "1200 × 675, 64 px insets derived from the 32 px spacing token, Camera Plain Bold native headlines, original structured Expert compact badge, original gallery backgrounds. Original badge geometry is unchanged. Cover 4 uses the dark ink token.",
+  "guides": [
+    {
+      "title": "Do I need a developer?",
+      "slug": "do-i-need-a-developer",
+      "sourceUrl": "https://pr-177038-tomgandhi-lgtm.beta.lovable.dev/guides/do-i-need-a-developer",
+      "background": "public/gallery/motion-8.webp"
+    },
+    {
+      "title": "How to hire a Lovable expert",
+      "slug": "how-to-hire-a-lovable-expert",
+      "sourceUrl": "https://pr-177038-tomgandhi-lgtm.beta.lovable.dev/guides/how-to-hire-a-lovable-expert",
+      "background": "public/gallery/motion-3.webp"
+    },
+    {
+      "title": "How to make money building with Lovable",
+      "slug": "how-to-make-money-building-with-lovable",
+      "sourceUrl": "https://pr-177038-tomgandhi-lgtm.beta.lovable.dev/guides/how-to-make-money-building-with-lovable",
+      "background": "public/gallery/motion-4.webp"
+    },
+    {
+      "title": "How to become a certified Lovable expert",
+      "slug": "how-to-become-a-certified-lovable-expert",
+      "sourceUrl": "https://pr-177038-tomgandhi-lgtm.beta.lovable.dev/guides/how-to-become-a-certified-lovable-expert",
+      "background": "#1b1b1b"
+    }
+  ],
+  "contentScope": "The preview requires a different Lovable account. Titles come from the user-supplied URLs; no unverified article claims are added."
+}

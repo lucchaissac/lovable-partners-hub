@@ -15,3 +15,5 @@
 .partner-badge-select select { appearance:none;width:100%;min-height:34px;padding:6px 32px 6px 10px;border:1px solid var(--ui-border);border-radius:6px;color:var(--ui-text);background:transparent;font:inherit; }
 .partner-badge-select svg { position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none; }
 .partner-badge-error { font-size:12px;line-height:1.5;margin-top:16px;color:var(--ui-text); }
+
+.partner-badge-preview[data-treatment="dark-outline"] { background:#f7f4ed; }

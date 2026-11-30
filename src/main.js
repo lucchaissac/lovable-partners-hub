@@ -63,7 +63,7 @@ function render(view=state.view,{reset=true}={}){
  if(allowed.workspace!==state.workspace||allowed.view!==view){state.workspace=allowed.workspace;view=allowed.view;history.replaceState(null,'',route(view,allowed.section));}
  showWorkspaceTransition(state.workspace);
  const showLibrary=view==='library';if(showLibrary||view==='badge')view='create';
- const requestedBadge=parseRoute().section,badge=currentFormats().some(format=>format.id===requestedBadge)||(state.workspace==='ambassadors'&&[ambassadorDefaultFormat,'event-graphic'].includes(requestedBadge))?requestedBadge:undefined,starter=state.workspace==='partners'&&requestedBadge==='grow-your-business';
+ const requestedBadge=parseRoute().section,badge=currentFormats().some(format=>format.id===requestedBadge)||(state.workspace==='ambassadors'&&[ambassadorDefaultFormat,'event-graphic'].includes(requestedBadge))||(state.workspace==='partners'&&makeHomePreview?.isPartnerKitTemplate(requestedBadge))?requestedBadge:undefined,starter=state.workspace==='partners'&&requestedBadge==='grow-your-business';
  const showMakeHome=!!makeHomePreview&&view==='create'&&!requestedBadge&&!showLibrary;
  cleanupMakeHome?.();cleanupMakeHome=undefined;
  state.view=view;guidelineNavigation?.destroy();guidelineNavigation=undefined;assemblyObserver?.disconnect();cleanupGallery?.();cleanupGallery=undefined;cleanupAmbassadors?.();cleanupAmbassadors=undefined;cleanupBrand?.();cleanupBrand=undefined;cleanupAgentGuide?.();cleanupAgentGuide=undefined;cleanupTech?.();cleanupTech=undefined;

@@ -8,6 +8,7 @@ export const partnerBadgeSchema = z.object({
   partnerName: z.string().max(40),
   partnerImage: z.string().max(2_400_000).regex(/^(?:|data:image\/png;base64,[A-Za-z0-9+/]+=*)$/),
   logoName: z.string().max(200).optional(),
+  treatment: z.enum(['white','dark-outline','dark-filled']).optional(),
 }).strict();
 export type PartnerBadgeSettings = z.infer<typeof partnerBadgeSchema>;
 export const badgeFormatName = (format: string) => format.split('-').map(part => part[0].toUpperCase() + part.slice(1)).join(' · ');

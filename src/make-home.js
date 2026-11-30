@@ -12,6 +12,9 @@ import {ambassadorFormats} from './ambassadors/catalog.js';
 import {specimen, mountTech} from './tech-blog/index.js';
 import {gallery, mountGallery} from './gallery.js';
 import './make-home.css';
+import {partnerKitTemplates,partnerKitCategories} from '../shared/partnerKitCatalog.mjs';
+export {isPartnerKitTemplate} from '../shared/partnerKitCatalog.mjs';
+const kitPreviews=import.meta.glob('../examples/partner-kit/previews/*.webp',{eager:true,query:'?url',import:'default'});
 
 // Deliberately imported only by the development build. These collections are
 // visual placeholders, separate from the editor's saved documents and chat.
@@ -25,6 +28,17 @@ const profiles = [
 ];
 const currentProfile = () => profiles.find(profile => profile.id === getPreviewRole());
 const draftKey = workspace => `${getPreviewRole()}:${workspace}`;
+function getDraft(workspace) {
+  const key=draftKey(workspace);
+  if(drafts.has(key))return drafts.get(key);
+  let saved={};
+  try {saved=JSON.parse(sessionStorage.getItem(`make-home:${key}`)||'{}');}catch{}
+  const draft={prompt:'',files:[],filter:['mine','team','templates'].includes(saved.filter)?saved.filter:'mine',category:partnerKitCategories.includes(saved.category)?saved.category:'All templates'};
+  drafts.set(key,draft);return draft;
+}
+function rememberFilter(workspace,draft) {
+  try {sessionStorage.setItem(`make-home:${draftKey(workspace)}`,JSON.stringify({filter:draft.filter,category:draft.category}));}catch{}
+}
 const config = {
   lovable: {name:'Lovable', prefix:'#brand/create', starter:'collaboration', logo:'/brand/assets/full-white-pure.svg', lightLogo:'/brand/assets/full-black.svg'},
   partners: {name:'Lovable Partners', prefix:'#create', starter:'grow-your-business'},
@@ -72,7 +86,8 @@ function collections(workspace) {
     html:`<div class="make-home-badge">${badgeSvg(format.id, {tier:'Select', year:'2026', partnerName:'Logo'})}</div>`}));
   const team = external ? [] : [originals[4], originals[5], originals[2], originals[3]];
   team.forEach((asset, index) => { asset.teamAvatar = [teamAvatarOne, teamAvatarTwo][index % 2]; });
-  return {mine:originals, team, templates:[originals[0], ...templates]};
+  const kit=partnerKitTemplates.map(item=>({...item,template:item.id,html:image(kitPreviews[`../examples/partner-kit/previews/${item.id}.webp`],item.name,item.width,item.height)}));
+  return {mine:originals, team, templates:[...kit,originals[0], ...templates]};
 }
 
 export function externalPartnerGallery() {
@@ -112,15 +127,17 @@ export function makeHome(workspace) {
         </div>
         <a class="make-home-new" href="${brand.prefix}/${brand.starter}" aria-label="New asset" data-hub-tooltip="New asset">${glyph(Plus)}<span>New asset</span></a>
       </div>
+      ${workspace==='partners'?`<div class="make-home-filters make-home-template-categories" role="group" aria-label="Template category" hidden>${['All templates',...partnerKitCategories].map((name,i)=>`<button type="button" data-template-category="${name}" aria-pressed="${i===0}">${name}</button>`).join('')}</div>`:''}
       <div class="make-home-grid"></div>
     </section>
   </section>`;
 }
 
 export function setGalleryFilter(workspace, filter) {
-  const draft = drafts.get(draftKey(workspace)) || {prompt:'', filter:'mine', files:[]};
+  const draft = getDraft(workspace);
   draft.filter = filter === 'team' && !canUseTeamGallery(getPreviewRole()) ? 'mine' : filter;
   drafts.set(draftKey(workspace), draft);
+  rememberFilter(workspace,draft);
 }
 
 export function mountProfilePreview(onRoleChange) {
@@ -153,7 +170,7 @@ export function mountMakeHome(root, workspace) {
   // Illustrative metadata only: the prototype does not read or edit saved drafts.
   const editedLabels = ['Edited just now', 'Edited yesterday', 'Edited 2 days ago', 'Edited 5 days ago', 'Edited 1 week ago'];
   [...new Set(Object.values(assets).flat())].forEach((asset, index) => { asset.editedLabel = editedLabels[index % editedLabels.length]; });
-  const draft = drafts.get(draftKey(workspace)) || {prompt:'', filter:'mine', files:[]};
+  const draft = getDraft(workspace);
   if (draft.filter === 'team' && !canUseTeamGallery(getPreviewRole())) draft.filter = 'mine';
   drafts.set(draftKey(workspace), draft);
   const controller = new AbortController(), options = {signal:controller.signal};
@@ -165,14 +182,19 @@ export function mountMakeHome(root, workspace) {
   function renderGrid(filter) {
     cleanupGallery?.(); cleanupTech?.();
     draft.filter = filter;
+    rememberFilter(workspace,draft);
     home.querySelectorAll('[data-make-filter]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.makeFilter === filter)));
-    grid.innerHTML = assets[filter].map(asset => {
+    const categories=home.querySelector('.make-home-template-categories');
+    if(categories){categories.hidden=filter!=='templates';categories.querySelectorAll('[data-template-category]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.templateCategory===(draft.category||'All templates'))));}
+    const shown=assets[filter].filter(asset=>filter!=='templates'||!draft.category||draft.category==='All templates'||asset.category===draft.category);
+    grid.innerHTML = shown.map(asset => {
       const content = `<div class="make-home-art ${asset.className || ''}" style="aspect-ratio:${asset.width}/${asset.height};width:${Math.min(100, (asset.width / asset.height) / (16/10) * 100)}%">${asset.html}</div>`;
       const preview = asset.template
         ? `<a class="make-home-card" href="${brand.prefix}/${asset.template}" aria-label="Open ${escape(asset.name)} in Studio">${content}</a>`
         : `<figure class="make-home-card gallery-item" aria-label="${escape(asset.name)}">${content}</figure>`;
       const teamAvatar = filter === 'team' && asset.teamAvatar;
-      return `<article class="make-home-item">${preview}<div class="make-home-caption"><img src="${teamAvatar || currentProfile().avatar}" alt="${teamAvatar ? 'Created by a team member' : `Created by ${currentProfile().name}`}" width="32" height="32"/><div class="make-home-caption-copy"><h2>${escape(asset.name)}</h2><p>${asset.editedLabel}</p></div></div></article>`;
+      const detail=asset.category?`${asset.category} · ${asset.pages} ${asset.pages===1?'asset':'pages'}`:filter==='templates'?'Starter template':asset.editedLabel;
+      return `<article class="make-home-item">${preview}<div class="make-home-caption">${asset.category?'':`<img src="${teamAvatar || currentProfile().avatar}" alt="${teamAvatar ? 'Created by a team member' : `Created by ${currentProfile().name}`}" width="32" height="32"/>`}<div class="make-home-caption-copy"><h2>${escape(asset.name)}</h2><p>${detail}</p></div></div></article>`;
     }).join('');
     cleanupTech = mountTech(grid);
     cleanupGallery = mountGallery(grid);
@@ -191,6 +213,8 @@ export function mountMakeHome(root, workspace) {
   home.addEventListener('click', event => {
     const filter = event.target.closest('[data-make-filter]');
     if (filter) renderGrid(filter.dataset.makeFilter);
+    const category=event.target.closest('[data-template-category]');
+    if(category){draft.category=category.dataset.templateCategory;renderGrid('templates');}
     if (event.target.closest('[data-make-attach]')) home.querySelector('[data-make-files]').click();
     const remove = event.target.closest('[data-make-remove]');
     if (remove) { draft.files.splice(Number(remove.dataset.makeRemove),1); renderAttachments(); }

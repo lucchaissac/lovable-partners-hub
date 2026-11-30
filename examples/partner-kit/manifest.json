@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "localOnly": true,
+  "date": "2026-11-30",
+  "templates": [
+    {
+      "id": "partner-kit-pull-up",
+      "name": "Pull-up banner",
+      "category": "Events",
+      "width": 425,
+      "height": 1000,
+      "pages": 1,
+      "source": "collections/partner-kit-pull-up.json"
+    },
+    {
+      "id": "partner-kit-booth",
+      "name": "Booth graphic",
+      "category": "Events",
+      "width": 2000,
+      "height": 1000,
+      "pages": 1,
+      "source": "collections/partner-kit-booth.json"
+    },
+    {
+      "id": "partner-kit-backdrop",
+      "name": "Event backdrop",
+      "category": "Events",
+      "width": 1920,
+      "height": 1080,
+      "pages": 1,
+      "source": "collections/partner-kit-backdrop.json"
+    },
+    {
+      "id": "partner-kit-invite",
+      "name": "Event invitation",
+      "category": "Events",
+      "width": 1080,
+      "height": 1350,
+      "pages": 1,
+      "source": "collections/partner-kit-invite.json"
+    },
+    {
+      "id": "partner-kit-flyer",
+      "name": "Event flyer",
+      "category": "Events",
+      "width": 707,
+      "height": 1000,
+      "pages": 1,
+      "source": "collections/partner-kit-flyer.json"
+    },
+    {
+      "id": "partner-kit-webinar",
+      "name": "Webinar slides",
+      "category": "Events",
+      "width": 1200,
+      "height": 675,
+      "pages": 6,
+      "source": "collections/partner-kit-webinar.json"
+    },
+    {
+      "id": "partner-kit-pitch",
+      "name": "Pitch deck",
+      "category": "Sales",
+      "width": 1200,
+      "height": 675,
+      "pages": 8,
+      "source": "collections/partner-kit-pitch.json"
+    },
+    {
+      "id": "partner-kit-enterprise",
+      "name": "Enterprise deck · Solution Partners",
+      "category": "Sales",
+      "width": 1200,
+      "height": 675,
+      "pages": 10,
+      "source": "collections/partner-kit-enterprise.json"
+    },
+    {
+      "id": "partner-kit-one-pager",
+      "name": "One-pager",
+      "category": "Sales",
+      "width": 707,
+      "height": 1000,
+      "pages": 1,
+      "source": "collections/partner-kit-one-pager.json"
+    },
+    {
+      "id": "partner-kit-case-study",
+      "name": "Case study",
+      "category": "Sales",
+      "width": 707,
+      "height": 1000,
+      "pages": 2,
+      "source": "collections/partner-kit-case-study.json"
+    },
+    {
+      "id": "partner-kit-proposal",
+      "name": "Proposal",
+      "category": "Sales",
+      "width": 707,
+      "height": 1000,
+      "pages": 4,
+      "source": "collections/partner-kit-proposal.json"
+    },
+    {
+      "id": "partner-kit-industry",
+      "name": "Industry sheets · Solution Partners",
+      "category": "Sales",
+      "width": 707,
+      "height": 1000,
+      "pages": 3,
+      "source": "collections/partner-kit-industry.json"
+    },
+    {
+      "id": "partner-kit-email-header",
+      "name": "Email header",
+      "category": "Online",
+      "width": 1200,
+      "height": 400,
+      "pages": 1,
+      "source": "collections/partner-kit-email-header.json"
+    },
+    {
+      "id": "partner-kit-email-signature",
+      "name": "Email signature",
+      "category": "Online",
+      "width": 600,
+      "height": 220,
+      "pages": 1,
+      "source": "collections/partner-kit-email-signature.json"
+    },
+    {
+      "id": "partner-kit-linkedin",
+      "name": "LinkedIn banner",
+      "category": "Online",
+      "width": 1584,
+      "height": 396,
+      "pages": 1,
+      "source": "collections/partner-kit-linkedin.json"
+    },
+    {
+      "id": "partner-kit-social",
+      "name": "Social post templates",
+      "category": "Online",
+      "width": 1080,
+      "height": 1080,
+      "pages": 3,
+      "source": "collections/partner-kit-social.json"
+    },
+    {
+      "id": "partner-kit-certificate",
+      "name": "Certificate",
+      "category": "Certification",
+      "width": 1000,
+      "height": 707,
+      "pages": 1,
+      "source": "collections/partner-kit-certificate.json"
+    },
+    {
+      "id": "partner-kit-guides",
+      "name": "Guide covers",
+      "category": "Guides",
+      "width": 1200,
+      "height": 675,
+      "pages": 4,
+      "source": "collections/partner-kit-guides.json"
+    }
+  ],
+  "totalPages": 50,
+  "newBadges": {
+    "status": "Requested separately via Hue",
+    "included": false
+  },
+  "sources": [
+    "src/badges.js",
+    "src/guidelines.js",
+    "studio/src/assets-tool/websiteTokens.ts"
+  ],
+  "badgeMetrics": {
+    "unit": 32,
+    "module": 5,
+    "text": 3,
+    "radius": 1.125,
+    "stroke": 0.125
+  }
+}

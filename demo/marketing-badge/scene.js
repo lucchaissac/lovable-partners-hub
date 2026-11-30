@@ -89,7 +89,40 @@ function plate(size, radius, depth, bevel, material, z = 0) {
 const titanium = new THREE.MeshPhysicalMaterial({ color: '#9ba2ac', metalness: 1, roughness: 0.2, clearcoat: 0.25 });
 plate(3.6, 0.88, 0.2, 0.07, titanium);
 const enamel = new THREE.MeshPhysicalMaterial({ color: '#08090c', metalness: 0.2, roughness: 0.48, clearcoat: 0.08, envMapIntensity: 0.25 });
-plate(3.5, 0.82, 0.01, 0.028, enamel, 0.15);
+// Original Lovable motion, mapped to the curved front with a quiet enamel finish.
+// Its prepared poster also covers loading, blocked playback and reduced motion.
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const gradientPoster = await new THREE.TextureLoader().loadAsync('/gallery/motion-4.webp');
+gradientPoster.colorSpace = THREE.SRGBColorSpace;
+const gradientVideo = document.createElement('video');
+gradientVideo.hidden = true;
+gradientVideo.setAttribute('aria-hidden', 'true');
+gradientVideo.dataset.badgeGradient = 'lovable-motion-4';
+gradientVideo.muted = true; gradientVideo.defaultMuted = true;
+gradientVideo.loop = true; gradientVideo.playsInline = true;
+gradientVideo.preload = 'auto';
+gradientVideo.disablePictureInPicture = true;
+gradientVideo.src = '/gallery/motion-4-960.mp4';
+document.body.append(gradientVideo);
+const gradientTexture = new THREE.VideoTexture(gradientVideo);
+gradientTexture.colorSpace = THREE.SRGBColorSpace;
+const frontEnamel = new THREE.MeshPhysicalMaterial({
+  color: '#eeeeee', map: gradientPoster, metalness: 0.12, roughness: 0.3,
+  clearcoat: 0.4, clearcoatRoughness: 0.2, envMapIntensity: 0.3,
+  emissive: '#ffffff', emissiveMap: gradientPoster, emissiveIntensity: 0.2,
+});
+const frontPlate = plate(3.5, 0.82, 0.01, 0.028, frontEnamel, 0.15);
+const frontPosition = frontPlate.geometry.attributes.position;
+const frontUV = frontPlate.geometry.attributes.uv;
+for (let i = 0; i < frontPosition.count; i++) {
+  frontUV.setXY(i, (frontPosition.getX(i) + 1.778) / 3.556, (frontPosition.getY(i) + 1.778) / 3.556);
+}
+function updateGradientTexture() {
+  const texture = !reducedMotion.matches && gradientVideo.readyState >= 2 ? gradientTexture : gradientPoster;
+  frontEnamel.map = texture; frontEnamel.emissiveMap = texture; frontEnamel.needsUpdate = true;
+}
+gradientVideo.addEventListener('loadeddata', updateGradientTexture);
+reducedMotion.addEventListener('change', updateGradientTexture);
 plate(3.5, 0.82, 0.01, 0.028, enamel, -0.15);
 
 // Original Lovable heart path from brand/outlined/1-713-imgVector1.svg.
@@ -120,7 +153,7 @@ if (indices) {
 }
 heartGeometry.computeVertexNormals();
 smoothBevels(heartGeometry);
-const heartMesh = new THREE.Mesh(heartGeometry, new THREE.MeshPhysicalMaterial({ color: '#101216', metalness: 0.65, roughness: 0.17, clearcoat: 0.4, clearcoatRoughness: 0.12, envMapIntensity: 0.85 }));
+const heartMesh = new THREE.Mesh(heartGeometry, new THREE.MeshPhysicalMaterial({ color: '#f7f7f5', metalness: 0.05, roughness: 0.22, clearcoat: 0.4, clearcoatRoughness: 0.12, envMapIntensity: 0.6 }));
 heartMesh.position.set(0, 0, 0.21);
 badge.add(heartMesh);
 
@@ -220,7 +253,16 @@ badge.children.forEach(curveBadgeMesh);
 
 let yaw = -0.28, pitch = 0.1, targetYaw = yaw, targetPitch = pitch;
 let dragging = false, lastX = 0, lastY = 0, resumeAt = 0;
-let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let paused = reducedMotion.matches;
+let videoPlayPending = false, videoAutoplayBlocked = false;
+function updateGradientPlayback() {
+  const shouldPlay = !document.hidden && !paused && !reducedMotion.matches && Math.cos(yaw) > 0.03;
+  if (!shouldPlay) { if (!gradientVideo.paused) gradientVideo.pause(); return; }
+  if (gradientVideo.paused && !videoPlayPending && !videoAutoplayBlocked) {
+    videoPlayPending = true;
+    gradientVideo.play().catch(() => { videoAutoplayBlocked = true; }).finally(() => { videoPlayPending = false; });
+  }
+}
 let previous = performance.now(), frame;
 function resize() {
   renderer.setSize(innerWidth, innerHeight);
@@ -233,6 +275,7 @@ function resize() {
 resize();
 window.addEventListener('resize', resize);
 canvas.addEventListener('pointerdown', event => {
+  videoAutoplayBlocked = false;
   dragging = true; lastX = event.clientX; lastY = event.clientY;
   canvas.setPointerCapture(event.pointerId); canvas.focus({ preventScroll: true });
 });
@@ -250,6 +293,7 @@ canvas.addEventListener('wheel', event => {
   event.preventDefault(); viewHeight = THREE.MathUtils.clamp(viewHeight + event.deltaY * 0.003, 4.5, 9); resize();
 }, { passive: false });
 canvas.addEventListener('keydown', event => {
+  videoAutoplayBlocked = false;
   if (event.code === 'Space') { event.preventDefault(); paused = !paused; }
   if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); targetYaw += event.key === 'ArrowRight' ? 0.22 : -0.22; resumeAt = performance.now() + 3500; }
   if (event.key === 'ArrowUp' || event.key === 'ArrowDown') { event.preventDefault(); targetPitch = THREE.MathUtils.clamp(targetPitch + (event.key === 'ArrowUp' ? -0.12 : 0.12), -1.15, 1.15); }
@@ -261,10 +305,12 @@ function animate(now) {
   const damping = 1 - Math.exp(-12 * dt);
   yaw += (targetYaw - yaw) * damping; pitch += (targetPitch - pitch) * damping;
   badge.rotation.set(pitch, yaw, 0);
+  updateGradientPlayback();
   renderer.render(scene, camera);
   frame = requestAnimationFrame(animate);
 }
 document.addEventListener('visibilitychange', () => {
+  gradientVideo.pause();
   cancelAnimationFrame(frame);
   if (!document.hidden) { previous = performance.now(); frame = requestAnimationFrame(animate); }
 });

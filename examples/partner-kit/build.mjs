@@ -8,7 +8,7 @@ import opentype from 'opentype.js';
 import {prepareTypography,badgeSvg,badgeGeometry,METRICS} from '../../src/badges.js';
 import {partnerQrSvg} from '../../shared/partnerQr.mjs';
 import {partnerKitTemplates} from '../../shared/partnerKitCatalog.mjs';
-import {renderKitImage} from './render-image.mjs';
+import {renderKitImage,projectKitMarkup} from './render-image.mjs';
 
 const root=new URL('../../',import.meta.url),here=new URL('./',import.meta.url);
 for(const dir of ['collections','previews','exports'])await mkdir(new URL(dir+'/',here),{recursive:true});
@@ -196,7 +196,7 @@ try{
     const lines=b.value.runs.map(r=>r.text).join('').split('\n');
     body=lines.map((line,i)=>{const tw=width(line,sz),tx=x+(b.value.align==='center'?(bw-tw)/2:b.value.align==='right'?bw-tw:0);return `<path d="${font.getPath(line,tx,baseline+i*lh,sz,{kerning:true}).toPathData(3)}" fill="${b.value.color}"/>`;}).join('');
    }
-   content.push(`<g opacity="${e.opacity??1}">${body}</g>`);
+   content.push(`<g opacity="${e.opacity??1}">${await projectKitMarkup(b,body)}</g>`);
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${content.join('')}</svg>`;
  }

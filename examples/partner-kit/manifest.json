@@ -162,11 +162,11 @@
       "category": "Guides",
       "width": 1200,
       "height": 675,
-      "pages": 4,
+      "pages": 8,
       "source": "collections/partner-kit-guides.json"
     }
   ],
-  "totalPages": 52,
+  "totalPages": 56,
   "newBadges": {
     "status": "Requested separately via Hue",
     "included": false

@@ -1,5 +1,10 @@
 import type {ElementFrame} from './htmlSelectionOperations';
 
+/** Normalized origins can lie outside a child, so native layers share one plane. */
+export function elementTransformOrigin(frame:ElementFrame={}){
+ return frame.transformOrigin?`${frame.transformOrigin[0]*100}% ${frame.transformOrigin[1]*100}%`:'center';
+}
+
 /** Keep the flat path unchanged; the same CSS is sampled for motion and exports. */
 export function elementTransform(frame:ElementFrame={}){
  const translation=`translateY(${frame.position==='absolute'?0:frame.y??0}px)`;

@@ -1,9 +1,9 @@
 {
   "date": "2026-11-30",
   "workspace": "partners",
-  "supersedes": "Revises the four existing guide covers with the nested-frame direction requested by Luc. Saved browser documents and all other kit templates remain independent.",
-  "reference": "User-supplied Sundance reference and the Partners gallery portal screenshot. Luc clarified: original gradient-filled frames, white badge, ultra-clean composition and a little perspective. No black title cartouche.",
-  "source": "src/gallery.js (mountPortal), src/badges.js, src/guidelines.js, studio/src/assets-tool/websiteTokens.ts",
+  "supersedes": "Luc requested that the entire composition share perspective, including text and badge, and asked for additional classic versions. Saved browser documents and other kit templates remain independent.",
+  "reference": "Sundance reference and original Partners gallery portal. Original gradients, Camera Plain and intact Expert badge. No black cartouche.",
+  "source": "src/gallery.js, src/badges.js, studio/src/studio/elementTransform.ts",
   "badgeMetrics": {
     "unit": 32,
     "module": 5,
@@ -11,7 +11,7 @@
     "radius": 1.125,
     "stroke": 0.125
   },
-  "composition": "1200 × 675. Four original non-destructive gradient crops. The outer and middle frames use native Y rotations of 18 and 10 degrees with 1800 px perspective, stepping towards a front-facing inner gradient. Camera Plain Bold 72 px headlines and intact proportional Expert badge remain front-facing and editable. All four share the same title anchor, frame geometry and typography; gradient crops alternate across frames.",
+  "composition": "Eight 1200 × 675 native covers: four perspective versions followed by four classic full-gradient versions. Perspective covers group all three nested frames, title, badge and label around the same 600 × 337.5 origin, with 18° Y rotation and 1500 px perspective. The 48 px frame insets correspond to radii 120, 72 and 24 px. Background stays full bleed. All layers and original crops remain editable.",
   "guides": [
     {
       "title": "Do I need a developer?",
@@ -62,5 +62,5 @@
       ]
     }
   ],
-  "contentScope": "The supplied preview redirects to Lovable login. Titles come from the user-supplied URLs and existing cover collection; no unverified article claims are added."
+  "contentScope": "Linked articles require Lovable login; only supplied titles are used."
 }

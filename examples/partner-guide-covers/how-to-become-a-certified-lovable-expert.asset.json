@@ -1,15 +1,15 @@
 {
-  "title": "How to become a certified Lovable expert",
+  "title": "How to become a certified Lovable expert · Perspective",
   "background": "#1b1b1b",
   "grid": false,
   "nodes": [
     {
-      "id": "bda5fb47-744c-4187-9939-6738fa5d9b57",
+      "id": "47829252-8c29-4f18-b28e-be2c9d83f5bc",
       "name": "Guide headline",
       "kind": "text",
-      "x": 224,
+      "x": 232,
       "y": 192,
-      "w": 688,
+      "w": 736,
       "h": 223.36,
       "text": "How to become\na certified\nLovable expert",
       "fontSize": 72,
@@ -28,7 +28,7 @@
     }
   ],
   "version": 1,
-  "id": "1ed63280-58c3-4da4-a03d-b5ce3484f3e7",
+  "id": "5a1c6c4d-3e14-40b6-b270-80b012a44669",
   "format": "landscape",
   "dimensions": {
     "width": 1200,
@@ -39,7 +39,7 @@
     "pages": [
       {
         "id": "asset-page",
-        "name": "How to become a certified Lovable expert",
+        "name": "How to become a certified Lovable expert · Perspective",
         "sections": [
           {
             "id": "asset-board",
@@ -81,26 +81,31 @@
                 {
                   "id": "portal-outer",
                   "editor": {
+                    "groupId": "guide-composition",
+                    "transformOrigin": [
+                      0.5,
+                      0.5
+                    ],
                     "position": "absolute",
                     "appearance": {
-                      "radius": 76,
+                      "radius": 120,
                       "shadow": "none",
                       "imageFit": "cover"
                     },
-                    "widthPx": 1056,
+                    "widthPx": 1008,
                     "height": 547,
-                    "x": 72,
+                    "x": 96,
                     "y": 64,
                     "rotationY": 18,
-                    "perspective": 1800
+                    "perspective": 1500
                   },
                   "kind": "image",
                   "value": {
                     "crop": {
                       "x": 0,
-                      "y": 439.59090909090907,
+                      "y": 417.0952380952381,
                       "width": 960,
-                      "height": 497.27272727272725,
+                      "height": 520.952380952381,
                       "sourceWidth": 960,
                       "sourceHeight": 960
                     },
@@ -114,18 +119,23 @@
                 {
                   "id": "portal-middle",
                   "editor": {
+                    "groupId": "guide-composition",
+                    "transformOrigin": [
+                      0.5,
+                      0.5
+                    ],
                     "position": "absolute",
                     "appearance": {
-                      "radius": 60,
+                      "radius": 72,
                       "shadow": "none",
                       "imageFit": "cover"
                     },
                     "widthPx": 912,
                     "height": 451,
-                    "x": 128,
+                    "x": 144,
                     "y": 112,
-                    "rotationY": 10,
-                    "perspective": 1800
+                    "rotationY": 18,
+                    "perspective": 1500
                   },
                   "kind": "image",
                   "value": {
@@ -147,24 +157,31 @@
                 {
                   "id": "portal-inner",
                   "editor": {
+                    "groupId": "guide-composition",
+                    "transformOrigin": [
+                      0.5,
+                      0.5
+                    ],
                     "position": "absolute",
                     "appearance": {
-                      "radius": 44,
+                      "radius": 24,
                       "shadow": "none",
                       "imageFit": "cover"
                     },
-                    "widthPx": 768,
+                    "widthPx": 816,
                     "height": 355,
-                    "x": 184,
-                    "y": 160
+                    "x": 192,
+                    "y": 160,
+                    "rotationY": 18,
+                    "perspective": 1500
                   },
                   "kind": "image",
                   "value": {
                     "crop": {
                       "x": 0,
-                      "y": 438.8125,
+                      "y": 461,
                       "width": 960,
-                      "height": 443.75,
+                      "height": 417.6470588235294,
                       "sourceWidth": 960,
                       "sourceHeight": 960
                     },
@@ -178,15 +195,22 @@
                 {
                   "id": "contrast",
                   "editor": {
+                    "groupId": "guide-composition",
+                    "transformOrigin": [
+                      0.5,
+                      0.5
+                    ],
                     "position": "absolute",
                     "appearance": {
                       "fill": "#1b1b1b",
-                      "radius": 44
+                      "radius": 24
                     },
-                    "widthPx": 768,
+                    "widthPx": 816,
                     "height": 355,
-                    "x": 184,
+                    "x": 192,
                     "y": 160,
+                    "rotationY": 18,
+                    "perspective": 1500,
                     "opacity": 0.1
                   },
                   "kind": "shape",
@@ -195,6 +219,11 @@
                 {
                   "id": "guide-title",
                   "editor": {
+                    "groupId": "guide-composition",
+                    "transformOrigin": [
+                      0.5,
+                      0.6514147564469913
+                    ],
                     "position": "absolute",
                     "appearance": {
                       "fontFamily": "Camera Plain",
@@ -204,10 +233,12 @@
                       "letterSpacing": 0,
                       "lineHeight": 96.00000000000001
                     },
-                    "widthPx": 688,
+                    "widthPx": 736,
                     "height": 223.36,
-                    "x": 224,
-                    "y": 192
+                    "x": 232,
+                    "y": 192,
+                    "rotationY": 18,
+                    "perspective": 1500
                   },
                   "kind": "text",
                   "value": {
@@ -225,6 +256,11 @@
                 {
                   "id": "expert-badge",
                   "editor": {
+                    "groupId": "guide-composition",
+                    "transformOrigin": [
+                      2.382540960377753,
+                      -1.2734375
+                    ],
                     "position": "absolute",
                     "appearance": {
                       "radius": 0,
@@ -233,8 +269,10 @@
                     },
                     "widthPx": 154.45694580698978,
                     "height": 64,
-                    "x": 224,
-                    "y": 419
+                    "x": 232,
+                    "y": 419,
+                    "rotationY": 18,
+                    "perspective": 1500
                   },
                   "kind": "image",
                   "value": {
@@ -261,6 +299,11 @@
                 {
                   "id": "guide-label",
                   "editor": {
+                    "groupId": "guide-composition",
+                    "transformOrigin": [
+                      -1.3,
+                      -4.232142857142857
+                    ],
                     "position": "absolute",
                     "appearance": {
                       "fontFamily": "Camera Plain",
@@ -272,8 +315,10 @@
                     },
                     "widthPx": 160,
                     "height": 28,
-                    "x": 752,
-                    "y": 456
+                    "x": 808,
+                    "y": 456,
+                    "rotationY": 18,
+                    "perspective": 1500
                   },
                   "kind": "text",
                   "value": {
@@ -305,5 +350,5 @@
     "width": 1200,
     "height": 496
   },
-  "updatedAt": 1796045316133
+  "updatedAt": 1796045902062
 }

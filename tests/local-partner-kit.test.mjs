@@ -35,6 +35,18 @@ test('Kit imports remain independent collections and preserve editable QR and ba
   const email=(await partnerKitAssets('partner-kit-email-signature'))[0];
   const eb=email.editor.pages[0].sections[0].columns[0];
   assert.equal(eb.filter(b=>b.badge).length,1);assert.equal(eb.find(b=>b.badge).badge.treatment,'dark-outline');
-  const all=await partnerKitAssets('partner-kit');assert.equal(all.length,52);
+  const guides=await partnerKitAssets('partner-kit-guides');assert.equal(guides.length,8);
+  for(const guide of guides.slice(0,4)){
+   const layers=guide.editor.pages[0].sections[0].columns[0].filter(b=>b.id!=='original-gradient');
+   assert.equal(new Set(layers.map(b=>b.editor.groupId)).size,1);
+   assert.ok(layers.some(b=>b.kind==='text'));assert.ok(layers.some(b=>b.badge));
+   for(const {editor:e} of layers){
+    assert.equal(e.rotationY,18);
+    assert.ok(Math.abs(e.x+e.widthPx*e.transformOrigin[0]-600)<.001);
+    assert.ok(Math.abs(e.y+e.height*e.transformOrigin[1]-337.5)<.001);
+   }
+  }
+  for(const guide of guides.slice(4))assert.ok(guide.editor.pages[0].sections[0].columns[0].every(b=>!b.editor.rotationY));
+  const all=await partnerKitAssets('partner-kit');assert.equal(all.length,56);
  }finally{await server.close();await rm(cacheDir,{recursive:true,force:true});}
 });

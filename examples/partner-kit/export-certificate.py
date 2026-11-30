@@ -1,6 +1,6 @@
 """Export the native certificate template as a local A4 landscape PDF."""
 from pathlib import Path
-import base64, io, json
+import base64, io, json, sys
 from reportlab.pdfgen import canvas
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
@@ -9,8 +9,9 @@ from pypdf import PdfReader
 
 here=Path(__file__).resolve().parent
 root=here.parent.parent
-asset=json.loads((here/'collections/partner-kit-certificate.json').read_text())['assets'][0]
-out=here/'exports/certificate.pdf'
+index=1 if '--dark' in sys.argv else 0
+asset=json.loads((here/'collections/partner-kit-certificate.json').read_text())['assets'][index]
+out=here/('exports/certificate-dark.pdf' if index else 'exports/certificate.pdf')
 out.parent.mkdir(exist_ok=True)
 pdfmetrics.registerFont(TTFont('CameraPlainBold',str(root/'public/fonts/CameraPlain-Bold.ttf')))
 w,h=asset['dimensions']['width'],asset['dimensions']['height']

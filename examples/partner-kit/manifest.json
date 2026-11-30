@@ -153,7 +153,7 @@
       "category": "Certification",
       "width": 1000,
       "height": 707,
-      "pages": 1,
+      "pages": 3,
       "source": "collections/partner-kit-certificate.json"
     },
     {
@@ -166,7 +166,7 @@
       "source": "collections/partner-kit-guides.json"
     }
   ],
-  "totalPages": 50,
+  "totalPages": 52,
   "newBadges": {
     "status": "Requested separately via Hue",
     "included": false

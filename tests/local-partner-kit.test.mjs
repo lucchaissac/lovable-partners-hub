@@ -35,6 +35,6 @@ test('Kit imports remain independent collections and preserve editable QR and ba
   const email=(await partnerKitAssets('partner-kit-email-signature'))[0];
   const eb=email.editor.pages[0].sections[0].columns[0];
   assert.equal(eb.filter(b=>b.badge).length,1);assert.equal(eb.find(b=>b.badge).badge.treatment,'dark-outline');
-  const all=await partnerKitAssets('partner-kit');assert.equal(all.length,50);
+  const all=await partnerKitAssets('partner-kit');assert.equal(all.length,52);
  }finally{await server.close();await rm(cacheDir,{recursive:true,force:true});}
 });

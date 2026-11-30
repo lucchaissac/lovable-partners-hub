@@ -1,12 +1,14 @@
 # Local Partners kit
 
-Open the running local hub at `http://127.0.0.1:5173/partners#create`, then choose Templates. The kit contains 18 templates and 50 native editable pages, including the four requested guide covers. This catalogue and its source collections are available in development only. Nothing in this iteration is published.
+Open the running local hub at `http://127.0.0.1:5173/partners#create`, then choose Templates. The kit contains 18 templates and 52 native editable pages, including the four requested guide covers. This catalogue and its source collections are available in development only. Nothing in this iteration is published.
 
 The QR destination is an example (`https://example.com/event`). Select the QR in the studio, change Destination URL and choose Update QR code. This regenerates the original Community QR geometry in white on transparency; the heart, finders and dot construction are reused directly. No white background tile is added.
 
+The email signature uses Luc’s smaller, top-aligned badge from his November 30 13:24 screenshot, preserving the divider and typography.
+
 The partner name belongs inside the original badge module. Events and online signatures use the complete Symbol construction; the email signature contains one badge. Webinar, pitch and enterprise content slides use the original Horizontal badge. Opening and closing slides retain the composed badge. The backdrop and flyer use original gallery gradients.
 
-The certificate template is available in Make and as `exports/certificate.pdf`. New certification badge artwork is a separate Hue request and is not invented here.
+The certificate collection includes the original beige page, a dark counterpart and an animated gradient. The two added variants also have a separate importable source in `certificate-variants.collection.json`. PDFs are available as `exports/certificate.pdf` and `exports/certificate-dark.pdf`. New certification badge artwork is a separate Hue request and is not invented here.
 
 To regenerate the editable sources and preview thumbnails:
 

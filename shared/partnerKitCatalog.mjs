@@ -17,7 +17,7 @@ export const partnerKitTemplates=[
  {id:'partner-kit-email-signature',name:'Email signature',category:'Online',width:600,height:220,pages:1},
  {id:'partner-kit-linkedin',name:'LinkedIn banner',category:'Online',width:1584,height:396,pages:1},
  {id:'partner-kit-social',name:'Social post templates',category:'Online',width:1080,height:1080,pages:3},
- {id:'partner-kit-certificate',name:'Certificate',category:'Certification',width:1000,height:707,pages:1},
+ {id:'partner-kit-certificate',name:'Certificate',category:'Certification',width:1000,height:707,pages:3},
  {id:'partner-kit-guides',name:'Guide covers',category:'Guides',width:1200,height:675,pages:4},
 ];
 export const isPartnerKitTemplate=id=>id==='partner-kit'||partnerKitTemplates.some(item=>item.id===id);

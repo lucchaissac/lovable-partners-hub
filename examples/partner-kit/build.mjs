@@ -150,7 +150,7 @@ try{
  }
  {
   const c=canvas('Email header',1200,400);gradient(c,4);signature(c,48,40,150,{dark:false});text(c,'Your next build\nstarts here.',48,165,900,76,{leading:.96});add('partner-kit-email-header',[c]);
-  const s=canvas('Email signature',600,220,white);badge(s,24,48,112,{dark:true});shape(s,166,24,1,164,'#1b1b1b33');text(s,'Your name',190,20,385,26);text(s,'Role',190,61,385,16,{weight:600});text(s,'name@example.com\nexample.com',190,105,385,16,{weight:600,leading:1.4});add('partner-kit-email-signature',[s]);
+  const s=canvas('Email signature',600,220,white);badge(s,20,24,86,{dark:true});shape(s,166,24,1,164,'#1b1b1b33');text(s,'Your name',190,20,385,26);text(s,'Role',190,61,385,16,{weight:600});text(s,'name@example.com\nexample.com',190,105,385,16,{weight:600,leading:1.4});add('partner-kit-email-signature',[s]);
   const b=canvas('LinkedIn banner',1584,396);gradient(b,8);signature(b,490,48,156,{dark:false});text(b,'Ideas into\nworking products.',490,144,1030,83,{leading:.96});add('partner-kit-linkedin',[b]);
   const social=[];for(const [name,w,h] of [['Square',1080,1080],['Portrait',1080,1350],['Landscape',1200,675]]){const c=canvas('Social · '+name,w,h);gradient(c,name==='Portrait'?3:8);signature(c,64,56,170,{dark:false});const size=name==='Landscape'?86:112;text(c,'Build your\nnext idea.',64,h*.33,w-128,size,{leading:.96});text(c,'[Supporting line]',68,h-206,w-136,28,{weight:600});text(c,'example.com',68,h-92,w-136,24,{weight:600});social.push(c);}add('partner-kit-social',social);
  }
@@ -166,7 +166,18 @@ try{
   badge(c,500-badges.expertdarkcompact.ratio*35,515,70,{dark:true,layout:'compact'});
   text(c,'Issued on\n[Issue date]',72,601,250,15,{weight:600,leading:1.4});
   text(c,'Credential number\n[Credential number]',355,601,290,15,{weight:600,leading:1.4,align:'center'});
-  text(c,'Valid until\n[Expiry date]',678,601,250,15,{weight:600,leading:1.4,align:'right'});add('partner-kit-certificate',[c]);
+  text(c,'Valid until\n[Expiry date]',678,601,250,15,{weight:600,leading:1.4,align:'right'});
+  const dark=structuredClone(c);dark.title='Lovable expert certificate · Dark';dark.bg=ink;
+  for(const b of dark.blocks){
+   if(b.kind==='text')b.value.color=white;
+   if(b.kind==='shape')b.editor.appearance.borderColor='#ffffff55';
+   if(b.id==='lovable-logo')b.value.src=originals.white;
+   if(b.badge){b.value.src=badges.expertwhitecompact.src;b.badge.treatment='white';}
+  }
+  const motion=structuredClone(dark);motion.title='Lovable expert certificate · Animated gradient';
+  motion.blocks.unshift({id:'certificate-gradient',kind:'media',format:'Video',name:'Original Partners gradient',src:'/gallery/motion-8-960.mp4',poster:originals.gradient8,autoplay:true,editor:{...frame(0,0,1000,707),appearance:{imageFit:'cover'}}},
+   {id:'certificate-contrast',kind:'shape',shape:'rectangle',editor:{...frame(0,0,1000,707),opacity:.18,appearance:{fill:ink,radius:0}}});
+  add('partner-kit-certificate',[c,dark,motion]);
  }
  function toAsset(c){
   const first=c.blocks.find(b=>b.kind==='text'),size=first.value.size;
@@ -178,7 +189,7 @@ try{
    const e=b.editor,a=e.appearance??{},x=e.x??0,y=e.y??0,bw=e.widthPx,bh=e.height;
    let body='';
    if(b.kind==='shape')body=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="${a.radius??0}" fill="${a.fill??'none'}" stroke="${a.borderColor??'none'}" stroke-width="${a.borderWidth??0}"/>`;
-   if(b.kind==='image'){let src=b.value.src;if(src.startsWith('data:image/webp;')){if(!rasterImages.has(src))rasterImages.set(src,data(await sharp(Buffer.from(src.split(',')[1],'base64')).png().toBuffer(),'image/png'));src=rasterImages.get(src);}body=`<image href="${esc(src)}" x="${x}" y="${y}" width="${bw}" height="${bh}" preserveAspectRatio="${a.imageFit==='cover'?'xMidYMid slice':'xMidYMid meet'}"/>`;}
+   if(b.kind==='image'||b.kind==='media'&&b.poster){let src=b.kind==='image'?b.value.src:b.poster;if(src.startsWith('data:image/webp;')){if(!rasterImages.has(src))rasterImages.set(src,data(await sharp(Buffer.from(src.split(',')[1],'base64')).png().toBuffer(),'image/png'));src=rasterImages.get(src);}body=`<image href="${esc(src)}" x="${x}" y="${y}" width="${bw}" height="${bh}" preserveAspectRatio="${a.imageFit==='cover'?'xMidYMid slice':'xMidYMid meet'}"/>`;}
    if(b.kind==='text'){
     const sz=a.fontSize,lh=sz*(a.lineHeight??115)/100,ascent=font.ascender/font.unitsPerEm*sz,descent=-font.descender/font.unitsPerEm*sz;
     const baseline=y+(lh-ascent-descent)/2+ascent;
@@ -189,13 +200,16 @@ try{
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${content.join('')}</svg>`;
  }
- const results=[],all=[];
+ const results=[],all=[],selected=new Set(process.argv.slice(2));
+ for(const id of selected)if(!partnerKitTemplates.some(item=>item.id===id))throw Error('Unknown template: '+id);
  for(const item of partnerKitTemplates){
+  if(selected.size&&!selected.has(item.id)){const existing=JSON.parse(await readFile(new URL(`collections/${item.id}.json`,here),'utf8'));all.push(...existing.assets);results.push({...item,source:`collections/${item.id}.json`});continue;}
   let assets;
   if(item.id==='partner-kit-guides'){const source=JSON.parse(await readFile(new URL('../partner-guide-covers/Partners guides.collection.json',here),'utf8'));assets=source.assets;}
   else assets=kit.get(item.id).map(toAsset);
   if(assets.length!==item.pages)throw Error(`${item.id}: expected ${item.pages}, got ${assets.length}`);
   const collection=editableAssetCollection(assets,assets[0].id);collection.title=item.name;
+  if(item.id==='partner-kit-certificate')await writeFile(new URL('certificate-variants.collection.json',here),JSON.stringify({...editableAssetCollection(assets.slice(1),assets[1].id),title:'Certificate · Dark and animated variants'}));
   await writeFile(new URL(`collections/${item.id}.json`,here),JSON.stringify(collection));
   for(const [index,asset] of assets.entries()){
    for(const b of asset.editor.pages[0].sections[0].columns[0]){

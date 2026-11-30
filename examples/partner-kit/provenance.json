@@ -1,15 +1,43 @@
 {
   "date": "2026-11-30",
   "localOnly": true,
-  "sources": ["src/badges.js", "studio/src/assets-tool/websiteTokens.ts", "public/fonts/CameraPlain-Bold.ttf", "public/gallery/motion-3.webp", "public/gallery/motion-4.webp", "public/gallery/motion-8.webp", "src/ambassadors/source/original-qr.mjs"],
+  "sources": [
+    "src/badges.js",
+    "studio/src/assets-tool/websiteTokens.ts",
+    "public/fonts/CameraPlain-Bold.ttf",
+    "public/gallery/motion-3.webp",
+    "public/gallery/motion-4.webp",
+    "public/gallery/motion-8.webp",
+    "src/ambassadors/source/original-qr.mjs"
+  ],
   "approvedCorrections": [
     "Use the actual Partners system, including original gradients and badge modules.",
     "Keep the partner name inside its badge module; do not place a separate partner signature beside it.",
     "Use one complete badge in the email signature.",
     "Backdrop and event flyer use original gradient artwork.",
     "Event QR codes use the original Community construction in white on transparency, including its white Lovable heart.",
-    "Content slides use a one-row Horizontal badge; title and closing slides retain the composed badge."
+    "Content slides use a one-row Horizontal badge; title and closing slides retain the composed badge.",
+    "Email signature follows Luc\u2019s November 30 13:24 screenshot: smaller badge at the top left, with the existing divider and text positions retained.",
+    "Certificate keeps the beige original first, followed by a dark version and an original looping gradient version with native white type and identity."
   ],
   "placeholders": "Client facts, names, dates and URLs remain explicit editable placeholders.",
-  "certification": "The screenshot supplies certificate structure only. Original Lovable identity is retained. New badge artwork is requested separately through Hue."
+  "certification": "The screenshot supplies certificate structure only. Original Lovable identity is retained. New badge artwork is requested separately through Hue.",
+  "signatureReference": {
+    "screenshot": "Screenshot 2026-11-30 at 13.24.07.png",
+    "canvas": {
+      "width": 600,
+      "height": 220
+    },
+    "badge": {
+      "x": 20,
+      "y": 24,
+      "height": 86
+    },
+    "preserved": [
+      "divider",
+      "text copy",
+      "text geometry",
+      "original badge proportions"
+    ]
+  }
 }

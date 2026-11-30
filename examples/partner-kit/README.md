@@ -10,12 +10,16 @@ The partner name belongs inside the original badge module. Events and online sig
 
 The certificate collection includes the original beige page, a dark counterpart and an animated gradient. The two added variants also have a separate importable source in `certificate-variants.collection.json`. PDFs are available as `exports/certificate.pdf` and `exports/certificate-dark.pdf`. New certification badge artwork is a separate Hue request and is not invented here.
 
+The four guide covers use the gallery's nested gradient frames with subtle native perspective, following Luc's Sundance and Partners gallery references. Headlines and the original Expert badge remain face-on. Gradient crops, rounded frames, text and badge are independent editable layers. They open at `http://127.0.0.1:5173/partners#create/partner-kit-guides`; saved manual compositions are not rewritten. The linked article previews require Lovable login, so only the four supplied titles are used.
+
 To regenerate the editable sources and preview thumbnails:
 
 ```sh
 node examples/partner-guide-covers/build.mjs
 node examples/partner-kit/build.mjs
 ```
+
+To refresh just the guide collection and its previews, pass `partner-kit-guides` to the second command. Preview rendering retains the native crop, rounded mask and Y perspective; editable sources keep the original gradient pixels and transform settings.
 
 The generator preserves compact WebP sources in the documents and converts them to PNG only for SVG preview rendering. Refresh the gallery deliberately after generation; generated kit writes do not reload an open studio. Opening a template creates an independent copy and does not replace saved manual edits.
 

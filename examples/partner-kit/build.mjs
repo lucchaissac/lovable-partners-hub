@@ -8,6 +8,7 @@ import opentype from 'opentype.js';
 import {prepareTypography,badgeSvg,badgeGeometry,METRICS} from '../../src/badges.js';
 import {partnerQrSvg} from '../../shared/partnerQr.mjs';
 import {partnerKitTemplates} from '../../shared/partnerKitCatalog.mjs';
+import {renderKitImage} from './render-image.mjs';
 
 const root=new URL('../../',import.meta.url),here=new URL('./',import.meta.url);
 for(const dir of ['collections','previews','exports'])await mkdir(new URL(dir+'/',here),{recursive:true});
@@ -44,7 +45,6 @@ try{
  const {editableAssetCollection}=await server.ssrLoadModule('/studio/src/assets-tool/assetCollection.ts');
  const ink=t['color-ink'],white=t['color-white'],beige=t['color-beige'];
  const frame=(x,y,widthPx,height)=>({position:'absolute',x,y,widthPx,height});
- const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
  const width=(s,size)=>font.getAdvanceWidth(s,size,{kerning:true});
  const wrap=(copy,size,max)=>copy.split('\n').flatMap(paragraph=>{
   const lines=[];let line='';for(const word of paragraph.split(' ')){const next=line?line+' '+word:word;if(width(next,size)>max&&line){lines.push(line);line=word;}else line=next;}lines.push(line);return lines;
@@ -189,7 +189,7 @@ try{
    const e=b.editor,a=e.appearance??{},x=e.x??0,y=e.y??0,bw=e.widthPx,bh=e.height;
    let body='';
    if(b.kind==='shape')body=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="${a.radius??0}" fill="${a.fill??'none'}" stroke="${a.borderColor??'none'}" stroke-width="${a.borderWidth??0}"/>`;
-   if(b.kind==='image'||b.kind==='media'&&b.poster){let src=b.kind==='image'?b.value.src:b.poster;if(src.startsWith('data:image/webp;')){if(!rasterImages.has(src))rasterImages.set(src,data(await sharp(Buffer.from(src.split(',')[1],'base64')).png().toBuffer(),'image/png'));src=rasterImages.get(src);}body=`<image href="${esc(src)}" x="${x}" y="${y}" width="${bw}" height="${bh}" preserveAspectRatio="${a.imageFit==='cover'?'xMidYMid slice':'xMidYMid meet'}"/>`;}
+   if(b.kind==='image'||b.kind==='media'&&b.poster){let src=b.kind==='image'?b.value.src:b.poster;if(src.startsWith('data:image/webp;')){if(!rasterImages.has(src))rasterImages.set(src,data(await sharp(Buffer.from(src.split(',')[1],'base64')).png().toBuffer(),'image/png'));src=rasterImages.get(src);}body=await renderKitImage(b,src);}
    if(b.kind==='text'){
     const sz=a.fontSize,lh=sz*(a.lineHeight??115)/100,ascent=font.ascender/font.unitsPerEm*sz,descent=-font.descender/font.unitsPerEm*sz;
     const baseline=y+(lh-ascent-descent)/2+ascent;
